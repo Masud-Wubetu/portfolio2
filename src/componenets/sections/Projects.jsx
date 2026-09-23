@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useRef, useState, useEffect } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { projects } from '../../data/projects'
 import ProjectCard from '../ui/ProjectCard'
@@ -6,15 +6,52 @@ import FadeIn from '../animations/FadeIn'
 
 const Projects = () => {
     const targetRef = useRef(null);
+    const trackRef = useRef(null);
+    const [maxScroll, setMaxScroll] = useState(0);
+    const [viewportHeight, setViewportHeight] = useState(0);
+
+    useEffect(() => {
+        const calculateScroll = () => {
+            if (trackRef.current) {
+                const trackWidth = trackRef.current.scrollWidth;
+                const viewportWidth = window.innerWidth;
+                const max = Math.max(0, trackWidth - viewportWidth);
+                setMaxScroll(max);
+                setViewportHeight(window.innerHeight);
+            }
+        };
+
+        calculateScroll();
+
+        const resizeObserver = new ResizeObserver(() => {
+            calculateScroll();
+        });
+
+        if (trackRef.current) {
+            resizeObserver.observe(trackRef.current);
+        }
+
+        window.addEventListener('resize', calculateScroll);
+        return () => {
+            resizeObserver.disconnect();
+            window.removeEventListener('resize', calculateScroll);
+        };
+    }, []);
+
     const { scrollYProgress } = useScroll({
         target: targetRef,
+        offset: ["start start", "end end"]
     });
 
-    // Increased translation to -94% to minimize trailing gap
-    const x = useTransform(scrollYProgress, [0, 1], ["0%", "-94%"]);
+    const x = useTransform(scrollYProgress, [0, 1], [0, -maxScroll]);
 
     return (
-        <section id="projects" ref={targetRef} className="relative h-[900vh] bg-transparent">
+        <section
+            id="projects"
+            ref={targetRef}
+            style={{ height: maxScroll && viewportHeight ? `${maxScroll + viewportHeight}px` : '300vh' }}
+            className="relative bg-transparent"
+        >
             <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden">
                 {/* Background accents */}
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -40,8 +77,9 @@ const Projects = () => {
                 {/* Horizontal Scrolling Track */}
                 <div className="relative z-10 w-full overflow-hidden">
                     <motion.div
+                        ref={trackRef}
                         style={{ x }}
-                        className="flex gap-10 px-4 lg:pl-16 lg:pr-8 w-max"
+                        className="flex gap-10 px-4 lg:pl-16 lg:pr-16 w-max"
                     >
                         {projects.map((project, index) => (
                             <div
