@@ -10,13 +10,13 @@ const About = () => {
         {/* Header Section */}
         <div className="mb-16">
           <FadeIn delay={0}>
-            <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-widest mb-3">
+            <h3 className="text-xs font-mono text-slate-500 uppercase tracking-widest mb-3">
               About
             </h3>
-            <h2 className='text-4xl md:text-6xl font-medium tracking-tight text-white mb-6'>
+            <h2 className='text-4xl md:text-6xl font-medium tracking-tight text-slate-900 mb-6'>
               Background<span className="text-primary">.</span>
             </h2>
-            <p className='text-xl md:text-2xl text-zinc-300 font-normal leading-relaxed max-w-3xl'>
+            <p className='text-xl md:text-2xl text-slate-600 font-normal leading-relaxed max-w-3xl'>
               I build reliable, full-stack web applications with a focus on clean architecture, maintainable code, and responsive user interfaces.
             </p>
           </FadeIn>
@@ -26,15 +26,15 @@ const About = () => {
           {/* Left: Image Column */}
           <div className='lg:col-span-5'>
             <FadeIn delay={150}>
-              <div className="relative rounded-2xl overflow-hidden bg-zinc-900 border border-white/10">
+              <div className="relative rounded-2xl overflow-hidden bg-white border border-slate-900/10 shadow-md">
                 <img
                   src={profilePicture}
                   alt={personalInfo.name}
                   className="w-full aspect-[4/5] object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6">
-                  <p className="text-zinc-400 font-mono text-xs uppercase tracking-widest mb-1">
+                  <p className="text-slate-300 font-mono text-xs uppercase tracking-widest mb-1">
                     Based in
                   </p>
                   <h4 className="text-white text-xl font-medium tracking-tight">
@@ -50,7 +50,7 @@ const About = () => {
             <FadeIn delay={250}>
               <div className='space-y-5'>
                 {personalInfo.bio.map((paragraph, index) => (
-                  <p key={index} className='text-lg text-zinc-300 leading-relaxed'>
+                  <p key={index} className='text-lg text-slate-600 leading-relaxed'>
                     {paragraph}
                   </p>
                 ))}

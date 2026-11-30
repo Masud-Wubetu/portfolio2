@@ -115,8 +115,8 @@ const Skills = () => {
         <section id="skills" className="relative py-48 bg-transparent overflow-hidden">
 
             {/* Background Wavy Lines */}
-            <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-20 pointer-events-none overflow-hidden">
-                <svg viewBox="0 0 400 800" className="h-full w-full stroke-primary/30 fill-none">
+            <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-25 pointer-events-none overflow-hidden">
+                <svg viewBox="0 0 400 800" className="h-full w-full stroke-slate-900/20 fill-none">
                     <path d="M400,0 Q300,100 350,200 T400,400 T300,600 T400,800" strokeWidth="2" />
                     <path d="M400,50 Q320,150 370,250 T380,450 T320,650 T400,850" strokeWidth="1" />
                     <path d="M400,100 Q340,200 390,300 T360,500 T340,700 T400,900" strokeWidth="0.5" />
@@ -129,13 +129,13 @@ const Skills = () => {
                 <div className="mb-32 text-left">
                     <FadeIn delay={0}>
                         <div className="flex items-center gap-4 mb-6">
-                            <h3 className="text-sm font-medium text-white uppercase">Skills</h3>
+                            <h3 className="text-xs font-mono text-slate-500 uppercase tracking-widest">Skills</h3>
                         </div>
-                        <h2 className="text-5xl md:text-7xl font-medium tracking-tighter text-white tracking-tighter leading-none mb-10">
-                            <span className="text-primary">My Skills.</span>
+                        <h2 className="text-5xl md:text-7xl font-medium tracking-tighter text-slate-900 leading-none mb-10">
+                            My <span className="text-primary">Skills.</span>
                         </h2>
                         <div className="flex items-start">
-                            <p className="text-2xl md:text-4xl text-white/90 font-medium leading-[1.1] max-w-5xl">
+                            <p className="text-2xl md:text-4xl text-slate-600 font-medium leading-[1.2] max-w-5xl">
                                 I have production-level experience in crafting aesthetic user experiences with modern frontend architecture, knowing when to use the right tools.
                             </p>
                         </div>
@@ -148,7 +148,7 @@ const Skills = () => {
                         <FadeIn key={cat.title} delay={idx * 150}>
                             <div className="space-y-4">
                                 <div className="flex items-center">
-                                    <h4 className="text-2xl font-medium tracking-tighter text-white uppercase">
+                                    <h4 className="text-xl font-mono font-medium tracking-tight text-slate-800 uppercase">
                                         {cat.title}
                                     </h4>
                                 </div>

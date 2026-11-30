@@ -63,11 +63,11 @@ const Projects = () => {
                 <div className="relative z-10 max-w-[1440px] mx-auto px-8 w-full mb-12">
                     <FadeIn delay={0}>
                         <div className="text-left">
-                            <h3 className="text-sm font-medium text-white uppercase mb-4">SELECTED WORKS</h3>
-                            <h2 className="text-5xl md:text-7xl font-medium tracking-tighter text-primary mb-6">
-                                My Digital Works.
+                            <h3 className="text-xs font-mono text-slate-500 uppercase tracking-widest mb-4">SELECTED WORKS</h3>
+                            <h2 className="text-5xl md:text-7xl font-medium tracking-tighter text-slate-900 mb-6">
+                                My Digital <span className="text-primary">Works.</span>
                             </h2>
-                            <p className="text-2xl text-white max-w-2xl font-medium">
+                            <p className="text-2xl text-slate-600 max-w-2xl font-medium">
                                 Architecting performance-first experiences that push the boundaries of the web.
                             </p>
                         </div>
@@ -93,11 +93,11 @@ const Projects = () => {
                 </div>
 
                 {/* Scroll Indicator */}
-                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 text-white/20 text-[10px] font-mono tracking-widest uppercase">
-                    <div className="w-[200px] h-[1px] bg-white/10 relative overflow-hidden">
+                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 text-slate-500 text-[10px] font-mono tracking-widest uppercase">
+                    <div className="w-[200px] h-[2px] bg-slate-900/15 relative overflow-hidden rounded-full">
                         <motion.div
                             style={{ scaleX: scrollYProgress }}
-                            className="absolute inset-0 bg-primary origin-left"
+                            className="absolute inset-0 bg-slate-900 origin-left"
                         />
                     </div>
                     <span>Explore Projects</span>

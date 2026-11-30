@@ -10,7 +10,7 @@ import Footer from './components/layout/Footer'
 
 const App = () => {
   return (
-    <div className='min-h-screen relative bg-black text-white'>
+    <div className='min-h-screen relative text-slate-900'>
       <Navbar />
 
       <main className="relative z-10">

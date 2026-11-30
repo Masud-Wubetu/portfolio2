@@ -1,10 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-display: "urbanist", "san-serif";
+  --font-display: "Urbanist", "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-mono: "Fira Code", monospace;
   --breakpoint-3xl: 1920px;
-  --color-primary: #8DFF69;
+  --color-primary: #2563EB;
 }
 
 @layer base {
@@ -15,10 +17,14 @@
 }
 
 body {
-  -webkit-font-smoothig: antialiased;
+  -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #000000;
-  color: #ffffff;
+  background-color: #F8F7F3;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+  color: #0F172A;
   overflow-x: hidden;
 }
 
@@ -28,22 +34,22 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #F1EFEA;
 }
 
-::-webkit-scrollbar-thumn {
-  background: linear-gradient(180deg, #8DFF69, #6FE047);
+::-webkit-scrollbar-thumb {
+  background: #94A3B8;
   border-radius: 5px;
 }
 
-::-webkit-scrollbar-thumn:hover {
-  background: linear-gradient(180deg, #A8FF8D, #5BC92E);
+::-webkit-scrollbar-thumb:hover {
+  background: #64748B;
 }
 
 /* Firefox scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #6FE047 #0a0a;
+  scrollbar-color: #94A3B8 #F1EFEA;
 }
 
 /* hide scrollbar for carousel */

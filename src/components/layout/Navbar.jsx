@@ -62,7 +62,7 @@ const Navbar = () => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-[1000] w-full transition-all duration-500 ease-in-out ${isScrolled
-        ? 'py-4 bg-black/70 backdrop-blur-2xl border-b border-white/10 shadow-2xl'
+        ? 'py-4 bg-[#F8F7F3]/85 backdrop-blur-xl border-b border-slate-900/10 shadow-sm'
         : 'py-8 bg-transparent'
         } ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}
       style={{ transform: `translate3d(0, ${isVisible ? '0' : '-100%'}, 0)` }}
@@ -82,7 +82,7 @@ const Navbar = () => {
             </div>
 
             <button
-              className='text-3xl font-medium bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent hover:from-primary hover:to-primary/60 transition-all duration-300'
+              className='text-3xl font-medium text-slate-900 hover:text-primary transition-all duration-300'
               aria-label='Home'
             >
               {personalInfo.name.split(' ')[0]}<span className='text-primary'>.</span>
@@ -91,7 +91,7 @@ const Navbar = () => {
 
           {/* desktop navigation */}
           <div className='hidden md:flex items-center gap-10'>
-            <div className='flex items-center gap-2 bg-transparent p-1.5 rounded-xl border border-white/10 backdrop-blur-md'>
+            <div className='flex items-center gap-2 bg-white/80 p-1.5 rounded-xl border border-slate-900/10 backdrop-blur-md shadow-sm'>
               {navLinks.map((link) => {
                 const sectionId = link.href.replace('#', '');
                 const isActive = activeSection === sectionId;
@@ -101,14 +101,14 @@ const Navbar = () => {
                     key={link.href}
                     onClick={() => handleNavClick(link.href)}
                     className={`px-6 py-2.5 rounded-lg text-base font-semibold tracking-wide transition-all duration-300 relative group/nav ${isActive
-                      ? 'text-white'
-                      : 'text-white/50 hover:text-white'
+                      ? 'text-slate-900'
+                      : 'text-slate-500 hover:text-slate-900'
                       }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="activeNav"
-                        className='absolute inset-0 bg-gradient-to-r from-primary/40 to-primary/20 rounded-lg border border-primary/30'
+                        className='absolute inset-0 bg-slate-900/5 rounded-lg border border-slate-900/10'
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.3 }}
@@ -130,13 +130,11 @@ const Navbar = () => {
           <div className='hidden md:flex items-center gap-6'>
             <button
               onClick={() => handleNavClick('#contact')}
-              className='group relative px-8 py-3 rounded-xl overflow-hidden transition-all duration-300'
+              className='group relative px-7 py-3 rounded-xl bg-[#0F172A] hover:bg-slate-800 transition-all duration-300 shadow-sm'
             >
-              <div className='absolute inset-0 bg-primary opacity-20 group-hover:opacity-30 transition-opacity' />
-              <div className='absolute inset-0 border border-primary/50 rounded-xl' />
-              <span className='relative text-base font-medium tracking-wider text-white flex items-center gap-3'>
+              <span className='relative text-sm font-mono font-medium tracking-wider text-white flex items-center gap-3'>
                 HIRE ME
-                <div className='w-2 h-2 rounded-full bg-primary' />
+                <div className='w-2 h-2 rounded-full bg-emerald-400' />
               </span>
             </button>
           </div>
@@ -144,7 +142,7 @@ const Navbar = () => {
           {/* mobile menu button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className='md:hidden p-2 text-white hover:bg-white/10 rounded-lg transition-all'
+            className='md:hidden p-2 text-slate-900 hover:bg-slate-900/5 rounded-lg transition-all'
             aria-label='Toggle menu'
             aria-expanded={isMenuOpen}
           >
@@ -155,10 +153,10 @@ const Navbar = () => {
 
       {/* mobile menu */}
       <div
-        className={`md:hidden absolute top-full left-0 right-0 transition-all duration-500 ease-in-out border-b border-white/10 overflow-hidden ${isMenuOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+        className={`md:hidden absolute top-full left-0 right-0 transition-all duration-500 ease-in-out border-b border-slate-900/10 overflow-hidden ${isMenuOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
           }`}
       >
-        <div className='bg-black/95 backdrop-blur-2xl px-8 py-10 flex flex-col gap-5'>
+        <div className='bg-[#F8F7F3]/95 backdrop-blur-2xl px-8 py-10 flex flex-col gap-5'>
           {navLinks.map((link) => {
             const sectionId = link.href.replace('#', '');
             const isActive = activeSection === sectionId;
@@ -168,8 +166,8 @@ const Navbar = () => {
                 key={link.href}
                 onClick={() => handleNavClick(link.href)}
                 className={`text-left px-6 py-4 rounded-2xl text-xl font-semibold transition-all duration-300 ${isActive
-                  ? 'text-primary bg-transparent border-l-4 border-primary'
-                  : 'text-white/70 hover:text-white hover:bg-transparent'
+                  ? 'text-slate-900 bg-slate-900/5 border-l-4 border-primary'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-transparent'
                   }`}
               >
                 {link.name}
@@ -178,7 +176,7 @@ const Navbar = () => {
           })}
           <button
             onClick={() => handleNavClick('#contact')}
-            className='w-full px-8 py-5 bg-primary text-white text-xl font-medium rounded-2xl hover:bg-primary/90 transition-all shadow-xl shadow-primary/20 mt-4'
+            className='w-full px-8 py-5 bg-[#0F172A] text-white text-xl font-medium rounded-2xl hover:bg-slate-800 transition-all mt-4'
           >
             Hire me
           </button>
