@@ -16,7 +16,7 @@ const EngineeringSketchBackground = () => {
         viewBox="0 0 260 260"
         fill="none"
       >
-        <text x="14" y="22" className="fill-slate-700 font-mono text-[10px] tracking-wider">
+        <text x="14" y="22" className="fill-slate-700 dark:fill-slate-300 font-mono text-[10px] tracking-wider">
           NEURAL NET · y = σ(Wx + b)
         </text>
 
@@ -74,7 +74,7 @@ const EngineeringSketchBackground = () => {
             r="8"
             stroke="#2563EB"
             strokeWidth="1.5"
-            fill="#EFECE6"
+            fill="var(--paper-bg)"
             animate={{ scale: [1, 1.08, 1] }}
             transition={{ duration: 3.5, repeat: Infinity, delay: i * 0.4 }}
           />
@@ -89,7 +89,7 @@ const EngineeringSketchBackground = () => {
             r="9"
             stroke="#0D9488"
             strokeWidth="1.5"
-            fill="#EFECE6"
+            fill="var(--paper-bg)"
             animate={{ scale: [1, 1.1, 1] }}
             transition={{ duration: 4, repeat: Infinity, delay: i * 0.6 }}
           />
@@ -102,7 +102,7 @@ const EngineeringSketchBackground = () => {
           r="10"
           stroke="#E11D48"
           strokeWidth="1.6"
-          fill="#EFECE6"
+          fill="var(--paper-bg)"
           animate={{ scale: [1, 1.12, 1] }}
           transition={{ duration: 3, repeat: Infinity }}
         />
@@ -117,7 +117,7 @@ const EngineeringSketchBackground = () => {
         viewBox="0 0 260 220"
         fill="none"
       >
-        <text x="16" y="22" className="fill-slate-700 font-mono text-[10px] tracking-wider">
+        <text x="16" y="22" className="fill-slate-700 dark:fill-slate-300 font-mono text-[10px] tracking-wider">
           GRADIENT DESCENT · θ ← θ - α∇L(θ)
         </text>
 
@@ -148,7 +148,7 @@ const EngineeringSketchBackground = () => {
         />
 
         <circle cx="132" cy="162" r="4" fill="#0D9488" />
-        <text x="115" y="198" className="fill-slate-600 font-mono text-[9px]">
+        <text x="115" y="198" className="fill-slate-600 dark:fill-slate-400 font-mono text-[9px]">
           global min L(θ*)
         </text>
       </motion.svg>
@@ -177,7 +177,7 @@ const EngineeringSketchBackground = () => {
           animate={{ x: [0, -6, 0] }}
           transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
         />
-        <text x="12" y="84" className="fill-slate-600 font-mono text-[9px]">
+        <text x="12" y="84" className="fill-slate-600 dark:fill-slate-400 font-mono text-[9px]">
           COMPLEXITY · O(n log n)
         </text>
       </motion.svg>
@@ -191,7 +191,7 @@ const EngineeringSketchBackground = () => {
         viewBox="0 0 240 200"
         fill="none"
       >
-        <text x="14" y="20" className="fill-slate-700 font-mono text-[10px] tracking-wider">
+        <text x="14" y="20" className="fill-slate-700 dark:fill-slate-300 font-mono text-[10px] tracking-wider">
           GRAPH / TREE · BFS · DFS
         </text>
 
@@ -220,7 +220,7 @@ const EngineeringSketchBackground = () => {
             r="7"
             stroke={node.c}
             strokeWidth="1.6"
-            fill="#EFECE6"
+            fill="var(--paper-bg)"
           />
         ))}
       </motion.svg>
@@ -234,7 +234,7 @@ const EngineeringSketchBackground = () => {
         viewBox="0 0 260 210"
         fill="none"
       >
-        <text x="14" y="20" className="fill-slate-700 font-mono text-[10px] tracking-wider">
+        <text x="14" y="20" className="fill-slate-700 dark:fill-slate-300 font-mono text-[10px] tracking-wider">
           CLASSIFIER · wᵀx + b = 0
         </text>
 
@@ -256,7 +256,7 @@ const EngineeringSketchBackground = () => {
           [90, 82],
           [60, 100],
         ].map(([cx, cy], i) => (
-          <circle key={`a-${i}`} cx={cx} cy={cy} r="4.5" stroke="#E11D48" strokeWidth="1.5" fill="#EFECE6" />
+          <circle key={`a-${i}`} cx={cx} cy={cy} r="4.5" stroke="#E11D48" strokeWidth="1.5" fill="var(--paper-bg)" />
         ))}
 
         {/* Cluster B (teal) */}
@@ -275,7 +275,7 @@ const EngineeringSketchBackground = () => {
             rx="1.5"
             stroke="#0D9488"
             strokeWidth="1.5"
-            fill="#EFECE6"
+            fill="var(--paper-bg)"
           />
         ))}
 

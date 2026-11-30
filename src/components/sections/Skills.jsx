@@ -116,7 +116,7 @@ const Skills = () => {
 
             {/* Background Wavy Lines */}
             <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-25 pointer-events-none overflow-hidden">
-                <svg viewBox="0 0 400 800" className="h-full w-full stroke-slate-900/20 fill-none">
+                <svg viewBox="0 0 400 800" className="h-full w-full stroke-slate-900/20 dark:stroke-white/15 fill-none">
                     <path d="M400,0 Q300,100 350,200 T400,400 T300,600 T400,800" strokeWidth="2" />
                     <path d="M400,50 Q320,150 370,250 T380,450 T320,650 T400,850" strokeWidth="1" />
                     <path d="M400,100 Q340,200 390,300 T360,500 T340,700 T400,900" strokeWidth="0.5" />
@@ -128,11 +128,11 @@ const Skills = () => {
                 {/* Header: Full Width */}
                 <div className="mb-16 text-left">
                     <FadeIn delay={0}>
-                        <h3 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-3">Skills</h3>
-                        <h2 className="text-5xl md:text-7xl font-medium tracking-tight text-slate-900 mb-5">
+                        <h3 className="text-sm font-mono text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-3">Skills</h3>
+                        <h2 className="text-5xl md:text-7xl font-medium tracking-tight text-slate-900 dark:text-white mb-5">
                             My <span className="text-primary">Skills.</span>
                         </h2>
-                        <p className="text-xl md:text-2xl text-slate-600 font-normal leading-relaxed max-w-3xl">
+                        <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 font-normal leading-relaxed max-w-3xl">
                             I have production-level experience in crafting aesthetic user experiences with modern frontend architecture, knowing when to use the right tools.
                         </p>
                     </FadeIn>
@@ -144,7 +144,7 @@ const Skills = () => {
                         <FadeIn key={cat.title} delay={idx * 150}>
                             <div className="space-y-4">
                                 <div className="flex items-center">
-                                    <h4 className="text-xl font-mono font-medium tracking-tight text-slate-800 uppercase">
+                                    <h4 className="text-xl font-mono font-medium tracking-tight text-slate-800 dark:text-slate-200 uppercase">
                                         {cat.title}
                                     </h4>
                                 </div>

@@ -11,7 +11,7 @@ import EngineeringSketchBackground from './components/backgrounds/EngineeringSke
 
 const App = () => {
   return (
-    <div className='min-h-screen relative text-slate-900'>
+    <div className='min-h-screen relative text-slate-900 dark:text-slate-100'>
       <EngineeringSketchBackground />
       <Navbar />
 

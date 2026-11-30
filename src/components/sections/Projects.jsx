@@ -63,11 +63,11 @@ const Projects = () => {
                 <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full mb-12">
                     <FadeIn delay={0}>
                         <div className="text-left">
-                            <h3 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-3">Selected Works</h3>
-                            <h2 className="text-5xl md:text-7xl font-medium tracking-tight text-slate-900 mb-5">
+                            <h3 className="text-sm font-mono text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-3">Selected Works</h3>
+                            <h2 className="text-5xl md:text-7xl font-medium tracking-tight text-slate-900 dark:text-white mb-5">
                                 My Digital <span className="text-primary">Works.</span>
                             </h2>
-                            <p className="text-xl md:text-2xl text-slate-600 font-normal leading-relaxed max-w-3xl">
+                            <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 font-normal leading-relaxed max-w-3xl">
                                 Architecting performance-first experiences that push the boundaries of the web.
                             </p>
                         </div>
@@ -93,11 +93,11 @@ const Projects = () => {
                 </div>
 
                 {/* Scroll Indicator */}
-                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 text-slate-500 text-[10px] font-mono tracking-widest uppercase">
-                    <div className="w-[200px] h-[2px] bg-slate-900/15 relative overflow-hidden rounded-full">
+                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 text-slate-500 dark:text-slate-400 text-[10px] font-mono tracking-widest uppercase">
+                    <div className="w-[200px] h-[2px] bg-slate-900/15 dark:bg-white/15 relative overflow-hidden rounded-full">
                         <motion.div
                             style={{ scaleX: scrollYProgress }}
-                            className="absolute inset-0 bg-slate-900 origin-left"
+                            className="absolute inset-0 bg-slate-900 dark:bg-white origin-left"
                         />
                     </div>
                     <span>Explore Projects</span>

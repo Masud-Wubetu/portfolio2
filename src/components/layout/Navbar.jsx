@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Code, Menu, X } from 'lucide-react'
+import { Code, Menu, X, Sun, Moon } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { navLinks, personalInfo } from '../../utils/constants'
 import { useScrollSpy, scrollToSection } from '../../hooks/useScrollSpy'
@@ -11,6 +11,21 @@ const Navbar = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [isAutoScrolling, setIsAutoScrolling] = useState(false);
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return localStorage.getItem('theme') === 'dark';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      root.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  }, [isDark]);
 
   // Strip '#' from hrefs for scroll spy
   const sectionIds = navLinks.map(link => link.href.replace('#', ''));
@@ -62,7 +77,7 @@ const Navbar = () => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-[1000] w-full transition-all duration-500 ease-in-out ${isScrolled
-        ? 'py-4 bg-[#EFECE6]/85 backdrop-blur-xl border-b border-slate-900/10 shadow-sm'
+        ? 'py-4 bg-[#EFECE6]/85 dark:bg-[#0B0F17]/85 backdrop-blur-xl border-b border-slate-900/10 dark:border-white/10 shadow-sm'
         : 'py-6 bg-transparent'
         } ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}
       style={{ transform: `translate3d(0, ${isVisible ? '0' : '-100%'}, 0)` }}
@@ -82,7 +97,7 @@ const Navbar = () => {
             </div>
 
             <button
-              className='text-3xl font-medium text-slate-900 hover:text-primary transition-all duration-300'
+              className='text-3xl font-medium text-slate-900 dark:text-white hover:text-primary transition-all duration-300'
               aria-label='Home'
             >
               {personalInfo.name.split(' ')[0]}<span className='text-primary'>.</span>
@@ -91,7 +106,7 @@ const Navbar = () => {
 
           {/* desktop navigation */}
           <div className='hidden md:flex items-center'>
-            <div className='flex items-center gap-1 bg-white/80 p-1.5 rounded-full border border-slate-900/10 backdrop-blur-md shadow-xs'>
+            <div className='flex items-center gap-1 bg-white/80 dark:bg-slate-900/80 p-1.5 rounded-full border border-slate-900/10 dark:border-white/10 backdrop-blur-md shadow-xs'>
               {navLinks.map((link) => {
                 const sectionId = link.href.replace('#', '');
                 const isActive = activeSection === sectionId;
@@ -101,14 +116,14 @@ const Navbar = () => {
                     key={link.href}
                     onClick={() => handleNavClick(link.href)}
                     className={`px-5 py-2 rounded-full text-sm font-mono font-medium tracking-wide transition-colors duration-200 relative cursor-pointer ${isActive
-                      ? 'text-white'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'text-white dark:text-slate-950'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                       }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="activeNav"
-                        className='absolute inset-0 bg-[#0F172A] rounded-full shadow-xs'
+                        className='absolute inset-0 bg-[#0F172A] dark:bg-white rounded-full shadow-xs'
                         transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                       />
                     )}
@@ -119,37 +134,55 @@ const Navbar = () => {
             </div>
           </div>
 
-          {/* CTA button */}
-          <div className='hidden md:flex items-center gap-6'>
+          {/* CTA + Theme Toggle */}
+          <div className='hidden md:flex items-center gap-3'>
+            <button
+              type="button"
+              onClick={() => setIsDark((prev) => !prev)}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className='w-11 h-11 rounded-full bg-white/80 dark:bg-slate-900/80 border border-slate-900/10 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white hover:border-slate-900/25 dark:hover:border-white/25 flex items-center justify-center transition-colors shadow-xs cursor-pointer'
+            >
+              {isDark ? <Sun className='w-4 h-4' /> : <Moon className='w-4 h-4' />}
+            </button>
             <button
               onClick={() => handleNavClick('#contact')}
-              className='group relative px-7 py-3 rounded-xl bg-[#0F172A] hover:bg-slate-800 transition-all duration-300 shadow-sm'
+              className='group relative px-7 py-3 rounded-xl bg-[#0F172A] dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-200 transition-all duration-300 shadow-sm cursor-pointer'
             >
-              <span className='relative text-sm font-mono font-medium tracking-wider text-white flex items-center gap-3'>
+              <span className='relative text-sm font-mono font-medium tracking-wider text-white dark:text-slate-950 flex items-center gap-3'>
                 HIRE ME
-                <div className='w-2 h-2 rounded-full bg-emerald-400' />
+                <div className='w-2 h-2 rounded-full bg-emerald-400 dark:bg-emerald-600' />
               </span>
             </button>
           </div>
 
-          {/* mobile menu button */}
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className='md:hidden p-2 text-slate-900 hover:bg-slate-900/5 rounded-lg transition-all'
-            aria-label='Toggle menu'
-            aria-expanded={isMenuOpen}
-          >
-            {isMenuOpen ? <X className='w-7 h-7' /> : <Menu className='w-7 h-7' />}
-          </button>
+          {/* mobile controls */}
+          <div className='md:hidden flex items-center gap-2'>
+            <button
+              type="button"
+              onClick={() => setIsDark((prev) => !prev)}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className='p-2 rounded-lg text-slate-900 dark:text-white hover:bg-slate-900/5 dark:hover:bg-white/10 transition-all'
+            >
+              {isDark ? <Sun className='w-6 h-6' /> : <Moon className='w-6 h-6' />}
+            </button>
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className='p-2 text-slate-900 dark:text-white hover:bg-slate-900/5 dark:hover:bg-white/10 rounded-lg transition-all'
+              aria-label='Toggle menu'
+              aria-expanded={isMenuOpen}
+            >
+              {isMenuOpen ? <X className='w-7 h-7' /> : <Menu className='w-7 h-7' />}
+            </button>
+          </div>
         </div>
       </div>
 
       {/* mobile menu */}
       <div
-        className={`md:hidden absolute top-full left-0 right-0 transition-all duration-500 ease-in-out border-b border-slate-900/10 overflow-hidden ${isMenuOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+        className={`md:hidden absolute top-full left-0 right-0 transition-all duration-500 ease-in-out border-b border-slate-900/10 dark:border-white/10 overflow-hidden ${isMenuOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
           }`}
       >
-        <div className='bg-[#EFECE6]/95 backdrop-blur-2xl px-8 py-8 flex flex-col gap-3'>
+        <div className='bg-[#EFECE6]/95 dark:bg-[#0B0F17]/95 backdrop-blur-2xl px-8 py-8 flex flex-col gap-3'>
           {navLinks.map((link) => {
             const sectionId = link.href.replace('#', '');
             const isActive = activeSection === sectionId;
@@ -159,8 +192,8 @@ const Navbar = () => {
                 key={link.href}
                 onClick={() => handleNavClick(link.href)}
                 className={`text-left px-5 py-3.5 rounded-xl text-base font-mono font-medium transition-colors duration-200 ${isActive
-                  ? 'bg-[#0F172A] text-white'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-900/5'
+                  ? 'bg-[#0F172A] dark:bg-white text-white dark:text-slate-950'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/5'
                   }`}
               >
                 {link.name}
@@ -169,7 +202,7 @@ const Navbar = () => {
           })}
           <button
             onClick={() => handleNavClick('#contact')}
-            className='w-full px-8 py-5 bg-[#0F172A] text-white text-xl font-medium rounded-2xl hover:bg-slate-800 transition-all mt-4'
+            className='w-full px-8 py-4 bg-[#0F172A] dark:bg-white text-white dark:text-slate-950 text-base font-mono font-medium rounded-xl hover:bg-slate-800 dark:hover:bg-slate-200 transition-all mt-2'
           >
             Hire me
           </button>

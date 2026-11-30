@@ -11,13 +11,13 @@ const About = () => {
         {/* Header Section */}
         <div className="mb-16">
           <FadeIn delay={0}>
-            <h3 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-3">
+            <h3 className="text-sm font-mono text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-3">
               About
             </h3>
-            <h2 className='text-5xl md:text-7xl font-medium tracking-tight text-slate-900 mb-5'>
+            <h2 className='text-5xl md:text-7xl font-medium tracking-tight text-slate-900 dark:text-white mb-5'>
               Background<span className="text-primary">.</span>
             </h2>
-            <p className='text-xl md:text-2xl text-slate-600 font-normal leading-relaxed max-w-3xl'>
+            <p className='text-xl md:text-2xl text-slate-600 dark:text-slate-300 font-normal leading-relaxed max-w-3xl'>
               I build reliable, full-stack web applications with a focus on clean architecture, maintainable code, and responsive user interfaces.
             </p>
           </FadeIn>
@@ -30,7 +30,7 @@ const About = () => {
               <motion.div
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.3 }}
-                className="group relative rounded-2xl overflow-hidden bg-white border border-slate-900/10 shadow-md"
+                className="group relative rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-900/10 dark:border-white/10 shadow-md"
               >
                 <img
                   src={profilePicture}
@@ -60,7 +60,7 @@ const About = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.5, delay: index * 0.12 }}
-                  className='text-xl text-slate-600 leading-relaxed'
+                  className='text-xl text-slate-600 dark:text-slate-300 leading-relaxed'
                 >
                   {paragraph}
                 </motion.p>
