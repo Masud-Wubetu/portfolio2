@@ -1,9 +1,114 @@
-import React from 'react'
-import { motion } from 'framer-motion'
-import { Briefcase, MapPin, Calendar } from 'lucide-react'
+import React, { useRef, useState } from 'react'
+import { motion, useScroll, AnimatePresence } from 'framer-motion'
 import { experiences } from '../../data/experience'
 
+const ExperienceItem = ({ exp, index }) => {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-50px' }}
+      transition={{ duration: 0.45, delay: index * 0.08 }}
+      className="relative grid grid-cols-[1fr] md:grid-cols-[110px_24px_1fr] gap-4 md:gap-6 pb-16 last:pb-0"
+    >
+      {/* Left: Stacked Monospace Date */}
+      <div className="md:text-right pt-1 font-mono text-[11px] leading-snug tracking-wider text-slate-500 dark:text-slate-400 uppercase pl-8 md:pl-0">
+        <div>{exp.dateTop}</div>
+        {exp.dateBottom && <div>{exp.dateBottom}</div>}
+      </div>
+
+      {/* Center: Timeline Dot (aligned on mobile & desktop) */}
+      <div className="absolute left-0 top-1.5 md:static md:flex md:justify-center md:pt-1.5 z-10">
+        <span
+          className={`block w-3 h-3 rounded-full border-2 ${
+            exp.current
+              ? 'bg-[#0F172A] dark:bg-white border-primary ring-4 ring-primary/15'
+              : 'bg-slate-300 dark:bg-slate-600 border-[#EFECE6] dark:border-[#0B0F17]'
+          }`}
+        />
+      </div>
+
+      {/* Right: Editorial Content */}
+      <div className="pl-8 md:pl-0">
+        <h3 className="text-xl md:text-2xl font-medium tracking-tight text-slate-900 dark:text-white">
+          {exp.role}{' '}
+          <span className="text-slate-500 dark:text-slate-400 font-normal">
+            · {exp.company}
+          </span>
+        </h3>
+        <p className="text-sm font-mono text-slate-500 dark:text-slate-400 mt-1 mb-4">
+          {exp.subtitle}
+        </p>
+
+        <p className="text-base md:text-lg text-slate-700 dark:text-slate-300 leading-relaxed mb-4 max-w-3xl">
+          {exp.summary}
+        </p>
+
+        <ul className="space-y-2 mb-4 max-w-3xl">
+          {exp.bullets.map((bullet, i) => (
+            <li
+              key={i}
+              className="flex items-start gap-3 text-base text-slate-600 dark:text-slate-300 leading-relaxed"
+            >
+              <span className="mt-2.5 w-1 h-1 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0" />
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+
+        {exp.more && (
+          <div className="mb-4">
+            <button
+              type="button"
+              onClick={() => setExpanded((prev) => !prev)}
+              className="text-sm font-mono text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer inline-flex items-center gap-1"
+            >
+              <span>More from this role</span>
+              <span className={`inline-block transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`}>
+                ▾
+              </span>
+            </button>
+            <AnimatePresence initial={false}>
+              {expanded && (
+                <motion.p
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="overflow-hidden text-sm text-slate-600 dark:text-slate-400 leading-relaxed mt-2 max-w-3xl"
+                >
+                  {exp.more}
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </div>
+        )}
+
+        {/* Pill Tags */}
+        <div className="flex flex-wrap gap-2 pt-1">
+          {exp.tags.map((tag) => (
+            <span
+              key={tag}
+              className="px-3.5 py-1 rounded-full bg-white/80 dark:bg-slate-900/80 border border-slate-900/15 dark:border-white/15 text-xs font-mono text-slate-700 dark:text-slate-300"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    </motion.article>
+  );
+};
+
 const Experience = () => {
+  const containerRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start 70%', 'end 80%'],
+  });
+
   return (
     <section id="experience" className="relative py-28 bg-transparent">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
@@ -19,93 +124,29 @@ const Experience = () => {
             Career
           </h3>
           <h2 className="text-5xl md:text-7xl font-medium tracking-tight text-slate-900 dark:text-white mb-5">
-            Work <span className="text-primary">Experience.</span>
+            Experience<span className="text-primary">.</span>
           </h2>
           <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 font-normal leading-relaxed max-w-3xl">
-            Production engineering across full-stack web platforms, AI tool marketplaces, and regional digital infrastructure.
+            Newest first. Full-stack systems, AI tool marketplaces, and regional digital products.
           </p>
         </motion.div>
 
-        {/* Timeline */}
-        <div className="relative space-y-6 before:absolute before:left-5 md:before:left-6 before:top-4 before:bottom-4 before:w-[1px] before:bg-slate-900/15 dark:before:bg-white/15">
-          {experiences.map((exp, idx) => (
-            <motion.article
-              key={exp.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="relative pl-14 md:pl-16"
-            >
-              {/* Timeline Dot */}
-              <div
-                className={`absolute left-[13px] md:left-[17px] top-7 w-3.5 h-3.5 rounded-full border-2 ${
-                  exp.current
-                    ? 'bg-emerald-500 border-[#EFECE6] dark:border-[#0B0F17] ring-4 ring-emerald-500/20'
-                    : 'bg-slate-400 dark:bg-slate-500 border-[#EFECE6] dark:border-[#0B0F17]'
-                }`}
-              />
+        {/* Editorial Timeline */}
+        <div ref={containerRef} className="relative max-w-5xl">
+          {/* Base vertical line */}
+          <div className="absolute left-[5px] md:left-[145px] top-2 bottom-2 w-[1px] bg-slate-900/15 dark:bg-white/15" />
 
-              <motion.div
-                whileHover={{ y: -3 }}
-                transition={{ duration: 0.2 }}
-                className="rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-900/10 dark:border-white/10 shadow-sm hover:shadow-md transition-shadow p-6 md:p-8"
-              >
-                <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-3 mb-1.5">
-                      <h3 className="text-2xl font-medium tracking-tight text-slate-900 dark:text-white">
-                        {exp.role}
-                      </h3>
-                      {exp.current && (
-                        <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
-                          Present
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-base font-medium text-slate-700 dark:text-slate-200 flex items-center gap-2">
-                      <Briefcase className="w-4 h-4 text-primary shrink-0" />
-                      <span>
-                        {exp.company} · <span className="text-slate-500 dark:text-slate-400 font-normal">{exp.type}</span>
-                      </span>
-                    </p>
-                  </div>
+          {/* Animated scroll-progress line */}
+          <motion.div
+            style={{ scaleY: scrollYProgress }}
+            className="absolute left-[5px] md:left-[145px] top-2 bottom-2 w-[2px] bg-[#0F172A] dark:bg-white origin-top"
+          />
 
-                  <div className="flex flex-col md:items-end gap-1 text-xs font-mono text-slate-500 dark:text-slate-400 shrink-0">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {exp.period}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5" />
-                      {exp.location}
-                    </span>
-                  </div>
-                </div>
-
-                <p className="text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-                  {exp.description}
-                </p>
-
-                {exp.highlight && (
-                  <div className="mb-5 px-4 py-2.5 rounded-xl bg-[#EFECE6]/70 dark:bg-slate-950/70 border border-slate-900/10 dark:border-white/10 text-sm font-mono text-slate-700 dark:text-slate-300 inline-block">
-                    Featured Work: <span className="font-semibold text-slate-900 dark:text-white">{exp.highlight}</span>
-                  </div>
-                )}
-
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-900/10 dark:border-white/10">
-                  {exp.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-3 py-1 rounded-lg bg-[#EFECE6] dark:bg-slate-950 border border-slate-900/10 dark:border-white/10 text-xs font-mono text-slate-700 dark:text-slate-300"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            </motion.article>
-          ))}
+          <div>
+            {experiences.map((exp, idx) => (
+              <ExperienceItem key={exp.id} exp={exp} index={idx} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
