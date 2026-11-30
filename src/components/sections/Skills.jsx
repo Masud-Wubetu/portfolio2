@@ -60,11 +60,11 @@ const SkillIcon = ({ skill }) => {
                     zIndex: 50,
                     transition: { type: "spring", stiffness: 1300, damping: 16, mass: 0.9 }
                 }}
-                className="w-12 h-12 md:w-13 md:h-13 rounded-xl flex items-center justify-center cursor-pointer relative overflow-visible border border-white/10"
+                className="w-14 h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center cursor-pointer relative overflow-visible border border-slate-900/10 shadow-xs"
                 style={{ backgroundColor: color }}
             >
                 <Icon
-                    className="w-6 h-6 md:w-7 md:h-7"
+                    className="w-7 h-7 md:w-8 md:h-8"
                     style={{ color: '#000000' }}
                 />
             </motion.div>
