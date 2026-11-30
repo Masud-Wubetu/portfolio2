@@ -1,7 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Layers, Cpu, Terminal, MapPin, Send } from 'lucide-react'
-import { personalInfo, socialLinks } from '../../utils/constants'
+import { Layers, Cpu, Terminal, MapPin, Video } from 'lucide-react'
+import { personalInfo } from '../../utils/constants'
 
 const focusAreas = [
   {
@@ -22,8 +22,6 @@ const focusAreas = [
 ];
 
 const About = () => {
-  const telegramUrl = socialLinks.find((s) => s.name === 'Telegram')?.url;
-
   return (
     <section id="about" className="relative py-28 bg-transparent">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
@@ -64,15 +62,15 @@ const About = () => {
                 <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 3+ Years Engineering Experience
               </span>
-              {telegramUrl && (
+              {personalInfo.vlogUrl && (
                 <a
-                  href={telegramUrl}
+                  href={personalInfo.vlogUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/80 dark:bg-slate-900/75 border border-slate-900/10 dark:border-white/10 hover:border-primary/50 hover:text-slate-900 dark:hover:text-white transition-colors"
                 >
-                  <Send className="w-3.5 h-3.5 text-primary" />
-                  Thoughts on @traveler_dev
+                  <Video className="w-3.5 h-3.5 text-primary" />
+                  Vlog · @traveler_dev
                 </a>
               )}
             </div>

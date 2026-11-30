@@ -15,6 +15,7 @@ export const personalInfo = {
   ],
   avatar: "/images/profile.jpg",
   resume: "/Resume.pdf",
+  vlogUrl: "https://t.me/traveler_dev",
 };
 
 // ================= SOCIAL LINKS =================
@@ -31,7 +32,7 @@ export const socialLinks = [
   },
   {
     name: "Telegram",
-    url: "https://t.me/traveler_dev",
+    url: "https://t.me/savior78",
     icon: "telegram",
   },
   {

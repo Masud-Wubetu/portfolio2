@@ -84,7 +84,7 @@ const Hero = () => {
                     href={telegramUrl}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label="Telegram Channel"
+                    aria-label="Telegram (@savior78)"
                     className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors duration-200"
                   >
                     <FaTelegramPlane className="w-6 h-6" />
