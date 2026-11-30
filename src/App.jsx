@@ -2,6 +2,7 @@ import React from 'react'
 import Navbar from './components/layout/Navbar'
 import Hero from './components/sections/Hero'
 import About from './components/sections/About'
+import Experience from './components/sections/Experience'
 import Skills from './components/sections/Skills'
 import Projects from './components/sections/Projects'
 import Testimonials from './components/sections/Testimonials'
@@ -18,6 +19,7 @@ const App = () => {
       <main className="relative z-10">
         <Hero />
         <About />
+        <Experience />
         <Skills />
         <Projects />
         <Testimonials />
