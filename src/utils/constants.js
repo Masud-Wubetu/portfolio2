@@ -42,22 +42,5 @@ export const navLinks = [
   { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
-  { name: "Services", href: "#services" },
   { name: "Contact", href: "#contact" },
-];
-
-// ================= STATS (HERO SECTION) =================
-export const stats = [
-  { label: "Years Experience", value: "3+" },
-  { label: "Projects Built", value: "10+" },
-  { label: "Core Technologies", value: "15+" },
-  { label: "Focus", value: "Full-Stack" },
-];
-
-// ================= ABOUT STATS =================
-export const aboutStats = [
-  { label: "Years Experience", value: "3+" },
-  { label: "Projects Shipped", value: "10+" },
-  { label: "Primary Stack", value: "MERN / Next.js" },
-  { label: "Location", value: "Addis Ababa" },
 ];
