@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { personalInfo, aboutStats } from '../../utils/constants';
+import { personalInfo } from '../../utils/constants';
 import FadeIn from '../animations/FadeIn';
 import profilePicture from '../../assets/image.png'
 import { Download, ArrowRight } from 'lucide-react';

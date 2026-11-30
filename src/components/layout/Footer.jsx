@@ -1,5 +1,5 @@
 import React from 'react'
-import { FiGithub, FiLinkedin, FiTwitter, FiMail, FiHeart, FiArrowUp } from 'react-icons/fi'
+import { FiGithub, FiLinkedin, FiMail, FiArrowUp } from 'react-icons/fi'
 import { personalInfo, navLinks, socialLinks } from '../../utils/constants'
 import { scrollToSection } from '../../hooks/useScrollSpy'
 
@@ -13,39 +13,37 @@ const Footer = () => {
   }
 
   return (
-    <footer className="relative border-t border-white/5 text-gray-400 bg-[#080B12] pt-24 pb-12 overflow-hidden">
-      {/* Background Decorative Element */}
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-transparent rounded-full blur-[120px] pointer-events-none -mr-64 -mb-64" />
-      
+    <footer className="relative border-t border-white/10 text-zinc-400 bg-[#09090B] pt-24 pb-12 overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-16 mb-20">
           {/* Brand Column */}
-          <div className="md:col-span-5 space-y-8">
+          <div className="md:col-span-5 space-y-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-transparent rounded-xl flex items-center justify-center border border-primary/20">
-                <span className="text-primary font-medium tracking-tighter text-xl">M</span>
+              <div className="w-10 h-10 bg-zinc-900 rounded-xl flex items-center justify-center border border-white/10">
+                <span className="text-primary font-medium tracking-tighter text-xl">
+                  {personalInfo.name.charAt(0)}
+                </span>
               </div>
-              <h3 className="text-3xl font-medium tracking-tighter text-white tracking-tighter">
-                Masud <span className="text-primary">Wubetu.</span>
+              <h3 className="text-3xl font-medium tracking-tight text-white">
+                {personalInfo.name.split(' ')[0]} <span className="text-primary">{personalInfo.name.split(' ').slice(1).join(' ')}.</span>
               </h3>
             </div>
-            <p className="text-lg leading-relaxed text-gray-400 max-w-md">
-              Architecting high-performance digital experiences with a focus on engineering excellence and aesthetic precision.
+            <p className="text-base leading-relaxed text-zinc-400 max-w-md">
+              {personalInfo.tagline}
             </p>
             <div className="flex items-center gap-4">
               {socialLinks.map((social) => (
                 <a 
                   key={social.name}
                   href={social.url} 
-                  target="_blank" 
-                  rel="noreferrer" 
-                  className="w-12 h-12 rounded-xl bg-transparent border border-white/10 flex items-center justify-center hover:bg-primary hover:border-primary hover:text-white hover:-translate-y-1 transition-all duration-300 group"
+                  target={social.name === 'Email' ? undefined : '_blank'}
+                  rel={social.name === 'Email' ? undefined : 'noreferrer'}
+                  className="w-11 h-11 rounded-xl bg-zinc-900 border border-white/10 flex items-center justify-center hover:border-white/30 hover:text-white transition-colors duration-200"
                   aria-label={social.name}
                 >
-                  {social.name === 'GitHub' && <FiGithub size={20} />}
-                  {social.name === 'LinkedIn' && <FiLinkedin size={20} />}
-                  {social.name === 'Twitter' && <FiTwitter size={20} />}
-                  {social.name === 'Email' && <FiMail size={20} />}
+                  {social.name === 'GitHub' && <FiGithub size={18} />}
+                  {social.name === 'LinkedIn' && <FiLinkedin size={18} />}
+                  {social.name === 'Email' && <FiMail size={18} />}
                 </a>
               ))}
             </div>
@@ -59,9 +57,9 @@ const Footer = () => {
                 <li key={link.name}>
                   <button 
                     onClick={(e) => handleNavClick(e, link.href)} 
-                    className="text-gray-400 hover:text-primary font-medium transition-all duration-300 flex items-center gap-2 group"
+                    className="text-zinc-400 hover:text-white font-medium transition-colors duration-200 flex items-center gap-2 group"
                   >
-                    <span className="w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-4" />
+                    <span className="w-0 h-[1px] bg-primary transition-all duration-200 group-hover:w-4" />
                     {link.name}
                   </button>
                 </li>
@@ -74,11 +72,11 @@ const Footer = () => {
             <h4 className="text-white font-medium uppercase tracking-widest text-xs mb-8">Get in Touch</h4>
             <div className="space-y-6">
               <a href={`mailto:${personalInfo.email}`} className="block group">
-                <p className="text-xs text-gray-500 uppercase tracking-widest mb-1 group-hover:text-primary transition-colors">Email Me</p>
+                <p className="text-xs text-zinc-500 uppercase tracking-widest mb-1 group-hover:text-zinc-300 transition-colors">Email</p>
                 <p className="text-xl font-medium text-white group-hover:text-primary transition-colors">{personalInfo.email}</p>
               </a>
               <div className="block">
-                <p className="text-xs text-gray-500 uppercase tracking-widest mb-1">Location</p>
+                <p className="text-xs text-zinc-500 uppercase tracking-widest mb-1">Location</p>
                 <p className="text-xl font-medium text-white">{personalInfo.location}</p>
               </div>
             </div>
@@ -86,13 +84,11 @@ const Footer = () => {
         </div>
         
         {/* Bottom Bar */}
-        <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex items-center gap-6 text-sm">
+        <div className="pt-12 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="flex items-center gap-4 text-sm text-zinc-400">
             <p>© {currentYear} {personalInfo.name}</p>
-            <span className="w-1 h-1 rounded-full bg-transparent0" />
-            <p className="flex items-center gap-2">
-              Built with <FiHeart size={14} className="text-primary fill-primary/20" /> by Antigravity
-            </p>
+            <span className="w-1 h-1 rounded-full bg-zinc-700" />
+            <p>Built by {personalInfo.name}</p>
           </div>
           
           <button 

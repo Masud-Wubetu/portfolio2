@@ -4,40 +4,34 @@
 export const personalInfo = {
   name: "Masud Wubetu",
   title: "Full Stack Developer",
-  email: "wubetumasud@gmail.com.com",
+  tagline: "Full-Stack Software Engineer building reliable web applications with React, Next.js, Node.js, and PostgreSQL.",
+  email: "wubetumasud@gmail.com",
   phone: "+251 905877461",
   location: "Addis Ababa, Ethiopia",
   bio: [
-          "I'm a passionate React developer with over 3 years of experience building scalable, performant web applications. I specialize in creating intuitive user interfaces that combine beautiful design with exceptional functionality.",
-
-          "My expertise spans the entire frontend ecosystem, from React and Next.js to TypeScript and modern CSS frameworks. I'm committed to writing clean, maintainable code and staying current with the latest web technologies.",
-
-          "When I'm not coding, you'll find me contributing to open-source projects, writing technical articles, or exploring new design trends."
-       ],
+    "I'm a Full-Stack Software Engineer with 3+ years of experience building scalable, maintainable web applications across the frontend and backend.",
+    "I work primarily with React, Next.js, TypeScript, Node.js, and PostgreSQL—focusing on clean architecture, predictable state management, and responsive interfaces.",
+    "Outside of client and product work, I explore backend systems design, developer tooling, and open-source software."
+  ],
   avatar: "/images/profile.jpg",
-  resume: '/Resume.pdf',
+  resume: "/Resume.pdf",
 };
 
 // ================= SOCIAL LINKS =================
 export const socialLinks = [
   {
     name: "GitHub",
-    url: "https://github.com/yourusername",
-    icon: "github", // used for icon libraries (lucide/react-icons)
+    url: "https://github.com/Masud-Wubetu",
+    icon: "github",
   },
   {
     name: "LinkedIn",
-    url: "https://linkedin.com/in/yourusername",
+    url: "https://www.linkedin.com/in/masud-wubetu-15ab93363/",
     icon: "linkedin",
   },
   {
-    name: "Twitter",
-    url: "https://twitter.com/yourusername",
-    icon: "twitter",
-  },
-  {
     name: "Email",
-    url: "mailto:masud@example.com",
+    url: "mailto:wubetumasud@gmail.com",
     icon: "mail",
   },
 ];
@@ -46,47 +40,7 @@ export const socialLinks = [
 export const navLinks = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
-  { name: "Projects", href: "#projects" },
   { name: "Skills", href: "#skills" },
+  { name: "Projects", href: "#projects" },
   { name: "Contact", href: "#contact" },
-];
-
-// ================= STATS (HERO SECTION) =================
-export const stats = [
-  {
-    label: "Years Experience",
-    value: "3+",
-  },
-  {
-    label: "Projects Completed",
-    value: "20+",
-  },
-  {
-    label: "Technologies",
-    value: "15+",
-  },
-  {
-    label: "Clients",
-    value: "10+",
-  },
-];
-
-// ================= ABOUT STATS =================
-export const aboutStats = [
-  {
-    label: "Satisfied Clients",
-    value: "25+",
-  },
-  {
-    label: "Projects Completed",
-    value: "40+",
-  },
-  {
-    label: "Hours Worked",
-    value: "1500+",
-  },
-  {
-    label: "Awards Won",
-    value: "5",
-  },
 ];

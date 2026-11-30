@@ -17,20 +17,11 @@
   }
 }
 
-html, body {
-  cursor: none;
-}
-
-a, button, [role="button"] {
-  cursor: none;
-}
-
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #070C17;
-  /* Deepest dark navy, almost black */
-  color: #ffffff;
+  background-color: #09090B;
+  color: #FAFAFA;
   overflow-x: hidden;
 }
 
