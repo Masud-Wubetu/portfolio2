@@ -37,7 +37,7 @@ export const socialLinks = [
   },
   {
     name: "TikTok",
-    url: "https://www.tiktok.com/@Ibnu.masoud",
+    url: "https://www.tiktok.com/@lbnu.masoud",
     icon: "tiktok",
   },
   {
