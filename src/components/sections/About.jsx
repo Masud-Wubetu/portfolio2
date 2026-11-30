@@ -1,71 +1,97 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { personalInfo } from '../../utils/constants';
-import FadeIn from '../animations/FadeIn';
-import profilePicture from '../../assets/image.png'
+import { Layers, Cpu, Terminal, MapPin } from 'lucide-react'
+import { personalInfo } from '../../utils/constants'
+
+const focusAreas = [
+  {
+    icon: Layers,
+    title: 'Full-Stack Systems',
+    detail: 'React, Next.js, TypeScript, Node.js, Go, Django, and PostgreSQL.',
+  },
+  {
+    icon: Cpu,
+    title: 'AI & Machine Learning',
+    detail: 'Applied ML pipelines, LLM tooling, and intelligent product features.',
+  },
+  {
+    icon: Terminal,
+    title: 'Problem Solving',
+    detail: 'Clean architecture, algorithmic efficiency, and maintainable codebases.',
+  },
+];
 
 const About = () => {
   return (
-    <section id='about' className='relative py-28 bg-transparent'>
-      <div className='max-w-7xl mx-auto px-6 sm:px-8 lg:px-12'>
-        {/* Header Section */}
-        <div className="mb-16">
-          <FadeIn delay={0}>
-            <h3 className="text-sm font-mono text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-3">
-              About
-            </h3>
-            <h2 className='text-5xl md:text-7xl font-medium tracking-tight text-slate-900 dark:text-white mb-5'>
-              Background<span className="text-primary">.</span>
-            </h2>
-            <p className='text-xl md:text-2xl text-slate-600 dark:text-slate-300 font-normal leading-relaxed max-w-3xl'>
-              I build reliable, full-stack web applications with a focus on clean architecture, maintainable code, and responsive user interfaces.
-            </p>
-          </FadeIn>
+    <section id="about" className="relative py-28 bg-transparent">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        {/* Header */}
+        <div className="mb-14">
+          <h3 className="text-sm font-mono text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-3">
+            About
+          </h3>
+          <h2 className="text-5xl md:text-7xl font-medium tracking-tight text-slate-900 dark:text-white mb-5">
+            About <span className="text-primary">Me.</span>
+          </h2>
+          <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 font-normal leading-relaxed max-w-3xl">
+            I build reliable software systems and applied AI/ML products with a focus on clarity, performance, and real-world impact.
+          </p>
         </div>
 
-        <div className='grid grid-cols-1 lg:grid-cols-12 gap-12 lg:items-center'>
-          {/* Left: Image Column */}
-          <div className='lg:col-span-5'>
-            <FadeIn delay={150}>
-              <motion.div
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.3 }}
-                className="group relative rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-900/10 dark:border-white/10 shadow-md"
-              >
-                <img
-                  src={profilePicture}
-                  alt={personalInfo.name}
-                  className="w-full aspect-[4/5] object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-transparent to-transparent" />
-                <div className="absolute bottom-6 left-6">
-                  <p className="text-slate-300 font-mono text-xs uppercase tracking-widest mb-1">
-                    Based in
-                  </p>
-                  <h4 className="text-white text-xl font-medium tracking-tight">
-                    {personalInfo.location}
-                  </h4>
-                </div>
-              </motion.div>
-            </FadeIn>
-          </div>
-
-          {/* Right: Content Column */}
-          <div className='lg:col-span-7 space-y-6'>
-            <div className='space-y-5'>
+        {/* 2-Column Content + Focus Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left: Bio */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="space-y-5">
               {personalInfo.bio.map((paragraph, index) => (
-                <motion.p
+                <p
                   key={index}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.5, delay: index * 0.12 }}
-                  className='text-xl text-slate-600 dark:text-slate-300 leading-relaxed'
+                  className="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed"
                 >
                   {paragraph}
-                </motion.p>
+                </p>
               ))}
             </div>
+
+            <div className="pt-4 flex flex-wrap items-center gap-4 text-sm font-mono text-slate-500 dark:text-slate-400">
+              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/80 dark:bg-slate-900/75 border border-slate-900/10 dark:border-white/10">
+                <MapPin className="w-4 h-4 text-primary" />
+                {personalInfo.location}
+              </span>
+              <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/80 dark:bg-slate-900/75 border border-slate-900/10 dark:border-white/10">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                3+ Years Engineering Experience
+              </span>
+            </div>
+          </div>
+
+          {/* Right: Core Focus Pillars */}
+          <div className="lg:col-span-5 space-y-4">
+            {focusAreas.map((area) => {
+              const Icon = area.icon;
+              return (
+                <motion.div
+                  key={area.title}
+                  whileHover={{ y: -3 }}
+                  transition={{ duration: 0.2 }}
+                  className="rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-900/10 dark:border-white/10 p-6 shadow-xs hover:shadow-md transition-shadow"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-xl bg-[#EFECE6] dark:bg-slate-950 border border-slate-900/10 dark:border-white/10 flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <h4 className="text-lg font-medium text-slate-900 dark:text-white mb-1">
+                        {area.title}
+                      </h4>
+                      <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        {area.detail}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>
