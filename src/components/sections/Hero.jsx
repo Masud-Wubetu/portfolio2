@@ -1,16 +1,48 @@
-import React from 'react'
+import React, { useRef, useState } from 'react'
 import { FiMail, FiLinkedin, FiGithub } from 'react-icons/fi'
 import { FaTelegramPlane } from 'react-icons/fa'
+import {
+  SiReact,
+  SiNextdotjs,
+  SiPython,
+  SiGo,
+  SiTypescript,
+  SiNodedotjs,
+} from 'react-icons/si'
 import { ArrowDown } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { personalInfo, socialLinks } from '../../utils/constants'
 import { scrollToSection } from '../../hooks/useScrollSpy'
 import profilePicture from '../../assets/image.png'
 
+const floatingTechs = [
+  { name: 'Python', icon: SiPython, color: '#3776AB', pos: { top: '-18px', right: '-18px' }, rotate: 6, delay: 0.2 },
+  { name: 'React', icon: SiReact, color: '#61DAFB', pos: { top: '26%', left: '-26px' }, rotate: -6, delay: 0.5 },
+  { name: 'Go', icon: SiGo, color: '#00ADD8', pos: { bottom: '28%', right: '-26px' }, rotate: 7, delay: 0.8 },
+  { name: 'TypeScript', icon: SiTypescript, color: '#3178C6', pos: { bottom: '-18px', left: '-16px' }, rotate: -5, delay: 1.1 },
+  { name: 'Next.js', icon: SiNextdotjs, color: '#ffffff', pos: { top: '-20px', left: '16%' }, rotate: -4, delay: 0.4 },
+  { name: 'Node.js', icon: SiNodedotjs, color: '#339933', pos: { bottom: '-20px', right: '16%' }, rotate: 5, delay: 0.9 },
+];
+
 const Hero = () => {
+  const cardRef = useRef(null);
+  const [tilt, setTilt] = useState('');
+
   const githubUrl = socialLinks.find((s) => s.name === 'GitHub')?.url;
   const linkedinUrl = socialLinks.find((s) => s.name === 'LinkedIn')?.url;
   const telegramUrl = socialLinks.find((s) => s.name === 'Telegram')?.url;
+
+  const handleMouseMove = (e) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+    const y = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+    setTilt(`rotateX(${-y * 7}deg) rotateY(${x * 7}deg)`);
+  };
+
+  const handleMouseLeave = () => {
+    setTilt('rotateX(0deg) rotateY(0deg)');
+  };
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -129,64 +161,73 @@ const Hero = () => {
             </motion.div>
           </motion.div>
 
-          {/* Right Column - Animated Blueprint Portrait */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+          {/* Right Column - 3D Tilt Portrait + Floating Brand Tech Icons */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end perspective-[1600px]">
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              ref={cardRef}
+              onMouseMove={handleMouseMove}
+              onMouseLeave={handleMouseLeave}
+              style={{
+                transform: tilt || 'rotateX(0deg) rotateY(0deg)',
+                transition: tilt ? 'transform 0.1s ease-out' : 'transform 0.5s ease-out',
+                transformStyle: 'preserve-3d',
+              }}
               className="relative"
             >
               {/* Rotating Blueprint Dashed Frame */}
               <motion.div
                 animate={{ rotate: 360 }}
                 transition={{ duration: 48, repeat: Infinity, ease: 'linear' }}
-                className="hidden sm:block absolute -inset-6 rounded-[2rem] border border-dashed border-primary/25 dark:border-primary/30 pointer-events-none"
+                className="hidden sm:block absolute -inset-7 rounded-[2.2rem] border border-dashed border-primary/25 dark:border-primary/30 pointer-events-none"
               />
 
-              {/* Engineering Corner Brackets */}
-              <div className="absolute -top-3 -left-3 w-6 h-6 border-t-2 border-l-2 border-primary/60 rounded-tl-md pointer-events-none" />
-              <div className="absolute -bottom-3 -right-3 w-6 h-6 border-b-2 border-r-2 border-primary/60 rounded-br-md pointer-events-none" />
-
-              {/* Floating Portrait Container */}
-              <motion.div
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="group relative"
+              {/* Portrait Card */}
+              <div
+                style={{ transform: 'translateZ(20px)' }}
+                className="group relative overflow-hidden rounded-3xl w-[300px] h-[380px] sm:w-[340px] sm:h-[430px] md:w-[390px] md:h-[480px] border border-slate-900/15 dark:border-white/15 group-hover:border-primary/50 transition-colors bg-white dark:bg-slate-900 shadow-[0_20px_50px_rgba(15,23,42,0.16)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex items-center justify-center"
               >
-                <div className="relative overflow-hidden rounded-2xl w-[300px] h-[380px] sm:w-[340px] sm:h-[430px] md:w-[390px] md:h-[480px] border border-slate-900/15 dark:border-white/15 group-hover:border-primary/50 transition-colors bg-white dark:bg-slate-900 shadow-lg flex items-center justify-center">
-                  <img
-                    src={profilePicture}
-                    alt={personalInfo.name}
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent pointer-events-none" />
-                </div>
+                <img
+                  src={profilePicture}
+                  alt={personalInfo.name}
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent pointer-events-none" />
+              </div>
 
-                {/* Floating Stack Pill 1 (Top-Right) */}
-                <motion.div
-                  animate={{ y: [0, -6, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-                  className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 dark:bg-slate-900/95 border border-slate-900/10 dark:border-white/15 shadow-md backdrop-blur-md absolute -top-4 -right-6"
-                >
-                  <span className="w-2 h-2 rounded-full bg-primary" />
-                  <span className="text-xs font-mono font-medium text-slate-800 dark:text-slate-100">
-                    AI / ML · Python
-                  </span>
-                </motion.div>
-
-                {/* Floating Stack Pill 2 (Bottom-Left) */}
-                <motion.div
-                  animate={{ y: [0, 6, 0] }}
-                  transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-                  className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 dark:bg-slate-900/95 border border-slate-900/10 dark:border-white/15 shadow-md backdrop-blur-md absolute -bottom-4 -left-6"
-                >
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <span className="text-xs font-mono font-medium text-slate-800 dark:text-slate-100">
-                    Go · Next.js · TS
-                  </span>
-                </motion.div>
-              </motion.div>
+              {/* Floating Brand-Colored Tech Icons (matching Digital Works & Skills) */}
+              {floatingTechs.map((tech) => {
+                const Icon = tech.icon;
+                return (
+                  <motion.div
+                    key={tech.name}
+                    title={tech.name}
+                    style={{
+                      ...tech.pos,
+                      transform: 'translateZ(60px)',
+                    }}
+                    animate={{
+                      y: [0, -6, 0],
+                      rotate: [tech.rotate, tech.rotate * -0.5, tech.rotate],
+                    }}
+                    transition={{
+                      duration: 4.5,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                      delay: tech.delay,
+                    }}
+                    whileHover={{
+                      scale: 1.25,
+                      transition: { type: 'spring', stiffness: 500, damping: 16 },
+                    }}
+                    className="hidden sm:flex absolute z-20 p-3 bg-[#0F172A]/90 dark:bg-[#111827]/95 backdrop-blur-md rounded-2xl shadow-[0_10px_25px_rgba(15,23,42,0.28)] border border-white/15 items-center justify-center cursor-pointer"
+                  >
+                    <Icon className="w-6 h-6" style={{ color: tech.color }} />
+                  </motion.div>
+                );
+              })}
             </motion.div>
           </div>
         </div>
