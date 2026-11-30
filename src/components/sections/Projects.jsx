@@ -1,110 +1,64 @@
-import React, { useRef, useState, useEffect } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { projects } from '../../data/projects'
+import React, { useState } from 'react'
+import { projects, categories } from '../../data/projects'
 import ProjectCard from '../ui/ProjectCard'
-import FadeIn from '../animations/FadeIn'
 
 const Projects = () => {
-    const targetRef = useRef(null);
-    const trackRef = useRef(null);
-    const [maxScroll, setMaxScroll] = useState(0);
-    const [viewportHeight, setViewportHeight] = useState(0);
+  const [activeCategory, setActiveCategory] = useState('All');
 
-    useEffect(() => {
-        const calculateScroll = () => {
-            if (trackRef.current) {
-                const trackWidth = trackRef.current.scrollWidth;
-                const viewportWidth = window.innerWidth;
-                const max = Math.max(0, trackWidth - viewportWidth);
-                setMaxScroll(max);
-                setViewportHeight(window.innerHeight);
-            }
-        };
+  const filteredProjects =
+    activeCategory === 'All'
+      ? projects
+      : projects.filter((project) => project.category === activeCategory);
 
-        calculateScroll();
+  return (
+    <section id="projects" className="relative py-28 bg-transparent">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        {/* Header & Category Filter */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+          <div>
+            <h3 className="text-xs font-mono text-zinc-400 uppercase tracking-widest mb-3">
+              Selected Work
+            </h3>
+            <h2 className="text-4xl md:text-6xl font-medium tracking-tight text-white mb-4">
+              Projects<span className="text-primary">.</span>
+            </h2>
+            <p className="text-lg text-zinc-400 max-w-2xl">
+              Full-stack applications and web systems built with React, Next.js, Node.js, Django, and relational databases.
+            </p>
+          </div>
 
-        const resizeObserver = new ResizeObserver(() => {
-            calculateScroll();
-        });
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Project categories">
+            {categories.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveCategory(category)}
+                  className={`px-4 py-2 rounded-lg text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-white text-zinc-950 font-medium'
+                      : 'bg-zinc-900/60 text-zinc-400 border border-white/10 hover:text-white hover:border-white/25'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-        if (trackRef.current) {
-            resizeObserver.observe(trackRef.current);
-        }
-
-        window.addEventListener('resize', calculateScroll);
-        return () => {
-            resizeObserver.disconnect();
-            window.removeEventListener('resize', calculateScroll);
-        };
-    }, []);
-
-    const { scrollYProgress } = useScroll({
-        target: targetRef,
-        offset: ["start start", "end end"]
-    });
-
-    const x = useTransform(scrollYProgress, [0, 1], [0, -maxScroll]);
-
-    return (
-        <section
-            id="projects"
-            ref={targetRef}
-            style={{ height: maxScroll && viewportHeight ? `${maxScroll + viewportHeight}px` : '300vh' }}
-            className="relative bg-transparent"
-        >
-            <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden">
-                {/* Background accents */}
-                <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                    <div className="absolute top-1/3 right-0 w-96 h-96 bg-transparent rounded-full blur-[120px]" />
-                    <div className="absolute bottom-1/3 left-0 w-96 h-96 bg-transparent rounded-full blur-[120px]" />
-                </div>
-
-                {/* Header Section */}
-                <div className="relative z-10 max-w-[1440px] mx-auto px-8 w-full mb-12">
-                    <FadeIn delay={0}>
-                        <div className="text-left">
-                            <h3 className="text-sm font-medium text-white uppercase mb-4">SELECTED WORKS</h3>
-                            <h2 className="text-5xl md:text-7xl font-medium tracking-tighter text-primary mb-6">
-                                My Digital Works.
-                            </h2>
-                            <p className="text-2xl text-white max-w-2xl font-medium">
-                                Architecting performance-first experiences that push the boundaries of the web.
-                            </p>
-                        </div>
-                    </FadeIn>
-                </div>
-
-                {/* Horizontal Scrolling Track */}
-                <div className="relative z-10 w-full overflow-hidden">
-                    <motion.div
-                        ref={trackRef}
-                        style={{ x }}
-                        className="flex gap-10 px-4 lg:pl-16 lg:pr-16 w-max"
-                    >
-                        {projects.map((project, index) => (
-                            <div
-                                key={project.id}
-                                className="w-[85vw] md:w-[600px] lg:w-[850px] shrink-0"
-                            >
-                                <ProjectCard project={project} index={index} />
-                            </div>
-                        ))}
-                    </motion.div>
-                </div>
-
-                {/* Scroll Indicator */}
-                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 text-white/20 text-[10px] font-mono tracking-widest uppercase">
-                    <div className="w-[200px] h-[1px] bg-white/10 relative overflow-hidden">
-                        <motion.div
-                            style={{ scaleX: scrollYProgress }}
-                            className="absolute inset-0 bg-primary origin-left"
-                        />
-                    </div>
-                    <span>Explore Projects</span>
-                </div>
-            </div>
-        </section>
-    )
+        {/* Responsive Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
 }
 
 export default Projects

@@ -4,13 +4,13 @@
 export const personalInfo = {
   name: "Masud Wubetu",
   title: "Full Stack Developer",
-  tagline: "Full-Stack Software Engineer building reliable web applications with React, Next.js, Node.js, and PostgreSQL.",
+  tagline: "Full-Stack Software Engineer building reliable web applications with React, Next.js, Node.js,Go, Typescript and PostgreSQL.",
   email: "wubetumasud@gmail.com",
   phone: "+251 905877461",
   location: "Addis Ababa, Ethiopia",
   bio: [
     "I'm a Full-Stack Software Engineer with 3+ years of experience building scalable, maintainable web applications across the frontend and backend.",
-    "I work primarily with React, Next.js, TypeScript, Node.js, and PostgreSQL—focusing on clean architecture, predictable state management, and responsive interfaces.",
+    "I work primarily with React, Next.js, TypeScript, Node.js, Go, and PostgreSQL—focusing on clean architecture, predictable state management, and responsive interfaces.",
     "Outside of client and product work, I explore backend systems design, developer tooling, and open-source software."
   ],
   avatar: "/images/profile.jpg",
