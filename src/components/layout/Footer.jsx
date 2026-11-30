@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import { motion } from 'framer-motion'
 import { FiGithub, FiLinkedin, FiMail, FiArrowUp } from 'react-icons/fi'
-import { FaTelegramPlane } from 'react-icons/fa'
+import { FaTelegramPlane, FaTiktok } from 'react-icons/fa'
 import { personalInfo, navLinks, socialLinks } from '../../utils/constants'
 import { scrollToSection } from '../../hooks/useScrollSpy'
 
@@ -104,6 +104,7 @@ const Footer = () => {
                   {social.name === 'GitHub' && <FiGithub size={18} />}
                   {social.name === 'LinkedIn' && <FiLinkedin size={18} />}
                   {social.name === 'Telegram' && <FaTelegramPlane size={18} />}
+                  {social.name === 'TikTok' && <FaTiktok size={17} />}
                   {social.name === 'Email' && <FiMail size={18} />}
                 </a>
               ))}

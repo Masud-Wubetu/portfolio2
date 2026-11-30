@@ -36,6 +36,11 @@ export const socialLinks = [
     icon: "telegram",
   },
   {
+    name: "TikTok",
+    url: "https://www.tiktok.com/@Ibnu.masoud",
+    icon: "tiktok",
+  },
+  {
     name: "Email",
     url: "mailto:wubetumasud@gmail.com",
     icon: "mail",
@@ -49,5 +54,6 @@ export const navLinks = [
   { name: "Experience", href: "#experience" },
   { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
+  { name: "Vlog", href: "#vlog" },
   { name: "Contact", href: "#contact" },
 ];
