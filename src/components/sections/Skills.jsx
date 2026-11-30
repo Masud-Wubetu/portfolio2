@@ -153,9 +153,19 @@ const Skills = () => {
                                     </h4>
                                 </div>
                                 <div className="flex flex-wrap gap-6 md:gap-7 pl-2">
-                                    {cat.items.map(skillName => {
+                                    {cat.items.map((skillName, skillIdx) => {
                                         const skill = skills.find(s => s.name === skillName);
-                                        return skill ? <SkillIcon key={skill.id} skill={skill} /> : null;
+                                        return skill ? (
+                                            <motion.div
+                                                key={skill.id}
+                                                initial={{ opacity: 0, scale: 0.85, y: 12 }}
+                                                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                                                viewport={{ once: true, margin: '-30px' }}
+                                                transition={{ duration: 0.35, delay: skillIdx * 0.04 }}
+                                            >
+                                                <SkillIcon skill={skill} />
+                                            </motion.div>
+                                        ) : null;
                                     })}
                                 </div>
                             </div>

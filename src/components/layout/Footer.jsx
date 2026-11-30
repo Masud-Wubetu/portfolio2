@@ -1,4 +1,5 @@
 import React from 'react'
+import { motion } from 'framer-motion'
 import { FiGithub, FiLinkedin, FiMail, FiArrowUp } from 'react-icons/fi'
 import { personalInfo, navLinks, socialLinks } from '../../utils/constants'
 import { scrollToSection } from '../../hooks/useScrollSpy'
@@ -14,7 +15,13 @@ const Footer = () => {
 
   return (
     <footer className="relative border-t border-slate-900/10 text-slate-600 bg-white/75 backdrop-blur-sm pt-24 pb-12 overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-8">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.5 }}
+        className="max-w-[1440px] mx-auto px-8"
+      >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-16 mb-20">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-6">
@@ -93,15 +100,15 @@ const Footer = () => {
           
           <button 
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="group flex items-center gap-3 text-sm font-medium text-slate-900 uppercase tracking-widest hover:text-primary transition-all"
+            className="group flex items-center gap-3 text-sm font-medium text-slate-900 uppercase tracking-widest hover:text-primary transition-all cursor-pointer"
           >
             Back to Top
-            <div className="w-10 h-10 rounded-full border border-slate-900/15 flex items-center justify-center group-hover:border-primary transition-all">
+            <div className="w-10 h-10 rounded-full border border-slate-900/15 flex items-center justify-center group-hover:border-primary group-hover:-translate-y-0.5 transition-all">
               <FiArrowUp size={16} />
             </div>
           </button>
         </div>
-      </div>
+      </motion.div>
     </footer>
   )
 }

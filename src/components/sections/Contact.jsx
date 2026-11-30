@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { motion } from 'framer-motion'
 import { personalInfo, socialLinks } from '../../utils/constants'
 
 const Contact = () => {
@@ -29,11 +30,23 @@ const Contact = () => {
     <section id="contact" className="py-32 px-6 relative bg-transparent">
       <div className="container mx-auto">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl md:text-7xl font-medium tracking-tight text-slate-900 mb-16 font-display text-center lg:text-left leading-none">
+          <motion.h2
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.5 }}
+            className="text-5xl md:text-7xl font-medium tracking-tight text-slate-900 mb-16 font-display text-center lg:text-left leading-none"
+          >
             Get in <span className="text-primary">Touch.</span>
-          </h2>
+          </motion.h2>
 
-          <div className="bg-white/90 border border-slate-900/10 shadow-sm rounded-3xl p-8 md:p-16 relative overflow-hidden">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.55, delay: 0.1 }}
+            className="bg-white/90 border border-slate-900/10 shadow-sm rounded-3xl p-8 md:p-16 relative overflow-hidden"
+          >
             <div className="flex flex-col lg:flex-row gap-16">
               {/* Left: Contact Info */}
               <div className="flex-1">
@@ -150,7 +163,7 @@ const Contact = () => {
                 </form>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

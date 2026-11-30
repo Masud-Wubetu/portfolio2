@@ -1,4 +1,5 @@
 import React from 'react'
+import { motion } from 'framer-motion'
 import { personalInfo } from '../../utils/constants';
 import FadeIn from '../animations/FadeIn';
 import profilePicture from '../../assets/image.png'
@@ -26,11 +27,15 @@ const About = () => {
           {/* Left: Image Column */}
           <div className='lg:col-span-5'>
             <FadeIn delay={150}>
-              <div className="relative rounded-2xl overflow-hidden bg-white border border-slate-900/10 shadow-md">
+              <motion.div
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.3 }}
+                className="group relative rounded-2xl overflow-hidden bg-white border border-slate-900/10 shadow-md"
+              >
                 <img
                   src={profilePicture}
                   alt={personalInfo.name}
-                  className="w-full aspect-[4/5] object-cover"
+                  className="w-full aspect-[4/5] object-cover group-hover:scale-[1.03] transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/85 via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6">
@@ -41,21 +46,26 @@ const About = () => {
                     {personalInfo.location}
                   </h4>
                 </div>
-              </div>
+              </motion.div>
             </FadeIn>
           </div>
 
           {/* Right: Content Column */}
           <div className='lg:col-span-7 space-y-6'>
-            <FadeIn delay={250}>
-              <div className='space-y-5'>
-                {personalInfo.bio.map((paragraph, index) => (
-                  <p key={index} className='text-lg text-slate-600 leading-relaxed'>
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </FadeIn>
+            <div className='space-y-5'>
+              {personalInfo.bio.map((paragraph, index) => (
+                <motion.p
+                  key={index}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.5, delay: index * 0.12 }}
+                  className='text-lg text-slate-600 leading-relaxed'
+                >
+                  {paragraph}
+                </motion.p>
+              ))}
+            </div>
           </div>
         </div>
       </div>
