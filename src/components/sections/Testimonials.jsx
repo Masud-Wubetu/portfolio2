@@ -1,4 +1,5 @@
 import React from 'react'
+import { motion } from 'framer-motion'
 import { testimonials } from '../../data/testimonials'
 
 const Testimonials = () => {
@@ -15,10 +16,15 @@ const Testimonials = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {testimonials.map((item) => (
-            <blockquote
+          {testimonials.map((item, idx) => (
+            <motion.blockquote
               key={item.id}
-              className="rounded-2xl bg-white/90 border border-slate-900/10 shadow-sm p-8 flex flex-col justify-between gap-8"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              whileHover={{ y: -4 }}
+              className="rounded-2xl bg-white/90 border border-slate-900/10 shadow-sm hover:shadow-md transition-shadow p-8 flex flex-col justify-between gap-8"
             >
               <p className="text-base md:text-lg text-slate-700 leading-relaxed">
                 "{item.quote}"
@@ -37,7 +43,7 @@ const Testimonials = () => {
                   </div>
                 </div>
               </footer>
-            </blockquote>
+            </motion.blockquote>
           ))}
         </div>
       </div>

@@ -3,6 +3,7 @@ import { FiMail, FiLinkedin, FiGithub } from 'react-icons/fi';
 import { personalInfo, socialLinks } from '../../utils/constants';
 import { scrollToSection } from '../../hooks/useScrollSpy';
 import FadeIn from '../animations/FadeIn';
+import { motion } from 'framer-motion';
 import profilePicture from '../../assets/image.png'
 
 const Hero = () => {
@@ -29,7 +30,12 @@ const Hero = () => {
               <h1 className='text-5xl md:text-7xl font-medium tracking-tight text-slate-900 mb-6'>
                 I am <span className="relative inline-block">
                   {personalInfo.name.split(' ')[0]}
-                  <span className="absolute -bottom-2 left-0 w-full h-1 bg-primary rounded-full"></span>
+                  <motion.span
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute -bottom-2 left-0 w-full h-1 bg-primary rounded-full origin-left"
+                  />
                 </span> {personalInfo.name.split(' ').slice(1).join(' ')}
               </h1>
             </FadeIn>
@@ -96,15 +102,19 @@ const Hero = () => {
 
           <div className='lg:col-span-5 flex justify-center lg:justify-end'>
             <FadeIn delay={300}>
-              <div className='relative group'>
-                <div className='relative overflow-hidden rounded-2xl w-[320px] h-[400px] md:w-[400px] md:h-[500px] border border-slate-900/10 group-hover:border-slate-900/25 transition-colors bg-white shadow-md flex items-center justify-center'>
+              <motion.div
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+                className='relative group'
+              >
+                <div className='relative overflow-hidden rounded-2xl w-[320px] h-[400px] md:w-[400px] md:h-[500px] border border-slate-900/10 group-hover:border-primary/40 transition-colors bg-white shadow-md flex items-center justify-center'>
                   <img
                     src={profilePicture}
                     alt={personalInfo.name}
-                    className='w-full h-full object-cover'
+                    className='w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500'
                   />
                 </div>
-              </div>
+              </motion.div>
             </FadeIn>
           </div>
 

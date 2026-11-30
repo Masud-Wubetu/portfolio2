@@ -7,10 +7,12 @@ import Projects from './components/sections/Projects'
 import Testimonials from './components/sections/Testimonials'
 import Contact from './components/sections/Contact'
 import Footer from './components/layout/Footer'
+import EngineeringSketchBackground from './components/backgrounds/EngineeringSketchBackground'
 
 const App = () => {
   return (
     <div className='min-h-screen relative text-slate-900'>
+      <EngineeringSketchBackground />
       <Navbar />
 
       <main className="relative z-10">

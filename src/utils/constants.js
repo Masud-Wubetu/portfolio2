@@ -3,15 +3,15 @@
 // ================= PERSONAL INFO =================
 export const personalInfo = {
   name: "Masud Wubetu",
-  title: "Full Stack Developer",
-  tagline: "Full-Stack Software Engineer building reliable web applications with React, Next.js, Node.js,Go, Typescript and PostgreSQL.",
+  title: "Software Problem Solver & AI/ML Engineer",
+  tagline: "Software problem solver & AI/ML engineer building intelligent systems and scalable applications with Python, Go, TypeScript, React, Next.js, Node.js, and PostgreSQL.",
   email: "wubetumasud@gmail.com",
   phone: "+251 905877461",
   location: "Addis Ababa, Ethiopia",
   bio: [
-    "I'm a Full-Stack Software Engineer with 3+ years of experience building scalable, maintainable web applications across the frontend and backend.",
-    "I work primarily with React, Next.js, TypeScript, Node.js, Go, and PostgreSQL—focusing on clean architecture, predictable state management, and responsive interfaces.",
-    "Outside of client and product work, I explore backend systems design, developer tooling, and open-source software."
+    "I'm a Software & AI/ML Engineer with 3+ years of experience solving complex engineering problems across full-stack systems and applied machine learning.",
+    "I work primarily with Python, Go, TypeScript, React, Next.js, Node.js, and PostgreSQL—combining solid systems architecture with data-driven intelligence.",
+    "Outside of product engineering, I explore algorithmic problem solving, neural network architectures, and open-source developer tooling."
   ],
   avatar: "/images/profile.jpg",
   resume: "/Resume.pdf",
