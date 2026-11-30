@@ -12,13 +12,13 @@ export const vlogChannels = [
   },
   {
     id: 'tiktok',
-    platform: 'TikTok',
+    platform: 'TikTok · 1,107 followers',
     name: 'Ibnu Masoud',
     handle: '@Ibnu.masoud',
     url: 'https://www.tiktok.com/@Ibnu.masoud',
     description:
-      'Short-form coding clips, practical software & AI tips, and everyday developer vlogs.',
-    topics: ['Short-Form Tech', 'Coding Clips', 'Dev Journey'],
+      'Ethiopian tech & dev TikToker sharing short-form coding clips, practical software & AI tips, and everyday developer vlogs.',
+    topics: ['Ethiopian Tech', 'Coding Clips', 'Dev Vlog'],
     cta: 'Watch on TikTok',
   },
 ];
@@ -49,3 +49,4 @@ export const recentVlogPosts = [
     url: 'https://t.me/traveler_dev/188',
   },
 ];
+
