@@ -56,7 +56,7 @@ const SkillIcon = ({ skill }) => {
         >
             <motion.div
                 whileHover={{
-                    scale: 2.3,
+                    scale: 1.85,
                     zIndex: 50,
                     transition: { type: "spring", stiffness: 1300, damping: 16, mass: 0.9 }
                 }}
