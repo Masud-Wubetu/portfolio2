@@ -30,6 +30,11 @@ export const socialLinks = [
     icon: "linkedin",
   },
   {
+    name: "Telegram",
+    url: "https://t.me/traveler_dev",
+    icon: "telegram",
+  },
+  {
     name: "Email",
     url: "mailto:wubetumasud@gmail.com",
     icon: "mail",

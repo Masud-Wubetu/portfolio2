@@ -7,7 +7,7 @@ const Contact = () => {
   const [status, setStatus] = useState('idle');
 
   const contactSocials = socialLinks.filter(
-    (item) => item.name === 'LinkedIn' || item.name === 'GitHub'
+    (item) => item.name === 'LinkedIn' || item.name === 'GitHub' || item.name === 'Telegram'
   );
 
   const handleSubmit = (e) => {

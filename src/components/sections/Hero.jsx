@@ -1,5 +1,6 @@
 import React from 'react'
 import { FiMail, FiLinkedin, FiGithub } from 'react-icons/fi';
+import { FaTelegramPlane } from 'react-icons/fa';
 import { personalInfo, socialLinks } from '../../utils/constants';
 import { scrollToSection } from '../../hooks/useScrollSpy';
 import FadeIn from '../animations/FadeIn';
@@ -9,6 +10,7 @@ import profilePicture from '../../assets/image.png'
 const Hero = () => {
   const githubUrl = socialLinks.find((s) => s.name === 'GitHub')?.url;
   const linkedinUrl = socialLinks.find((s) => s.name === 'LinkedIn')?.url;
+  const telegramUrl = socialLinks.find((s) => s.name === 'Telegram')?.url;
 
   return (
     <section id="home" className='relative min-h-screen flex items-center overflow-hidden bg-transparent pt-20'>
@@ -75,6 +77,17 @@ const Hero = () => {
                     className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors duration-200"
                   >
                     <FiGithub className="w-6 h-6" />
+                  </a>
+                )}
+                {telegramUrl && (
+                  <a
+                    href={telegramUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Telegram Channel"
+                    className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors duration-200"
+                  >
+                    <FaTelegramPlane className="w-6 h-6" />
                   </a>
                 )}
               </div>
