@@ -47,25 +47,26 @@ const buildVerticalWavePath = ({
   return pts.join(' ');
 };
 
-const TOP_PIPE_COLORS = ['#2563EB', '#0D9488', '#D97706', '#E11D48', '#6366F1'];
-const MID_PIPE_COLORS = ['#0D9488', '#2563EB', '#8B5CF6', '#D97706'];
-const BOT_PIPE_COLORS = ['#E11D48', '#D97706', '#2563EB', '#0D9488', '#EC4899'];
+const TOP_PIPE_COLORS = ['#2563EB', '#0D9488', '#D97706', '#E11D48', '#6366F1', '#0284C7', '#10B981', '#F59E0B', '#EC4899'];
+const MID_PIPE_COLORS = ['#0D9488', '#2563EB', '#8B5CF6', '#D97706', '#E11D48', '#06B6D4', '#6366F1', '#14B8A6', '#F97316', '#3B82F6'];
+const BOT_PIPE_COLORS = ['#E11D48', '#D97706', '#2563EB', '#0D9488', '#EC4899', '#8B5CF6', '#0284C7', '#10B981', '#F59E0B'];
+const VERT_PIPE_COLORS = ['#2563EB', '#0D9488', '#D97706', '#E11D48', '#6366F1', '#06B6D4'];
 
 const EngineeringSketchBackground = () => {
   // Top wide sine+cosine pipe (links Neural Net -> Gradient Descent)
   const topPipePaths = TOP_PIPE_COLORS.map((color, idx) => ({
     color,
     d: buildWavePath({
-      x0: 210,
-      x1: 1200,
-      yBase: 142 + (idx - 2) * 9,
-      amplitude: 24,
+      x0: 205,
+      x1: 1205,
+      yBase: 142 + (idx - 4) * 5.5,
+      amplitude: 25,
       cycles: 4.5,
-      phase: idx * 0.25,
+      phase: idx * 0.18,
       fn: idx % 2 === 0 ? 'sin' : 'cos',
     }),
-    duration: 4.2 + idx * 0.6,
-    delay: idx * 0.35,
+    duration: 3.8 + (idx % 4) * 0.55,
+    delay: idx * 0.22,
   }));
 
   // Mid wide sine/cosine wave pipe
@@ -74,46 +75,62 @@ const EngineeringSketchBackground = () => {
     d: buildWavePath({
       x0: -20,
       x1: 1460,
-      yBase: 455 + (idx - 1.5) * 11,
+      yBase: 455 + (idx - 4.5) * 6,
       amplitude: 34,
       cycles: 3.5,
-      phase: idx * 0.35,
+      phase: idx * 0.2,
       fn: idx % 2 === 0 ? 'cos' : 'sin',
     }),
-    duration: 5.2 + idx * 0.7,
-    delay: idx * 0.4,
+    duration: 4.4 + (idx % 5) * 0.55,
+    delay: idx * 0.25,
   }));
 
   // Bottom wide sine+cosine pipe (links Graph -> Decision Boundary)
   const bottomPipePaths = BOT_PIPE_COLORS.map((color, idx) => ({
     color,
     d: buildWavePath({
-      x0: 220,
-      x1: 1180,
-      yBase: 760 + (idx - 2) * 9,
+      x0: 215,
+      x1: 1185,
+      yBase: 760 + (idx - 4) * 5.5,
       amplitude: 22,
       cycles: 5,
-      phase: idx * 0.22,
+      phase: idx * 0.16,
       fn: idx % 2 === 0 ? 'sin' : 'cos',
     }),
-    duration: 4.5 + idx * 0.55,
-    delay: idx * 0.3,
+    duration: 4.0 + (idx % 4) * 0.5,
+    delay: idx * 0.2,
   }));
 
   // Right vertical wave pipe
-  const verticalPipePaths = ['#2563EB', '#0D9488', '#D97706'].map((color, idx) => ({
+  const verticalPipePaths = VERT_PIPE_COLORS.map((color, idx) => ({
     color,
     d: buildVerticalWavePath({
-      y0: 240,
-      y1: 650,
-      xBase: 1345 + (idx - 1) * 10,
+      y0: 235,
+      y1: 655,
+      xBase: 1345 + (idx - 2.5) * 6,
       amplitude: 18,
       cycles: 3,
-      phase: idx * 0.4,
+      phase: idx * 0.22,
       fn: idx % 2 === 0 ? 'sin' : 'cos',
     }),
-    duration: 4 + idx * 0.7,
-    delay: idx * 0.3,
+    duration: 3.6 + (idx % 3) * 0.65,
+    delay: idx * 0.25,
+  }));
+
+  // Left vertical wave pipe (links Neural Net -> Graph)
+  const leftVerticalPipePaths = VERT_PIPE_COLORS.map((color, idx) => ({
+    color,
+    d: buildVerticalWavePath({
+      y0: 245,
+      y1: 645,
+      xBase: 95 + (idx - 2.5) * 6,
+      amplitude: 16,
+      cycles: 3,
+      phase: idx * 0.22 + 0.5,
+      fn: idx % 2 === 0 ? 'cos' : 'sin',
+    }),
+    duration: 3.8 + (idx % 3) * 0.6,
+    delay: idx * 0.2,
   }));
 
   return (
@@ -229,6 +246,34 @@ const EngineeringSketchBackground = () => {
               strokeDasharray="28 160"
               initial={{ strokeDashoffset: 0 }}
               animate={{ strokeDashoffset: -188 }}
+              transition={{
+                duration: strand.duration,
+                repeat: Infinity,
+                ease: 'linear',
+                delay: strand.delay,
+              }}
+            />
+          </g>
+        ))}
+
+        {/* 5. Left Vertical Sine/Cosine Pipe + Flashing Pulses */}
+        {leftVerticalPipePaths.map((strand, i) => (
+          <g key={`left-vert-pipe-${i}`}>
+            <path
+              d={strand.d}
+              stroke={strand.color}
+              strokeWidth="1.2"
+              strokeOpacity="0.35"
+              strokeLinecap="round"
+            />
+            <motion.path
+              d={strand.d}
+              stroke={strand.color}
+              strokeWidth="2.3"
+              strokeLinecap="round"
+              strokeDasharray="28 160"
+              initial={{ strokeDashoffset: 0 }}
+              animate={{ strokeDashoffset: 188 }}
               transition={{
                 duration: strand.duration,
                 repeat: Infinity,
