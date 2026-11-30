@@ -35,7 +35,7 @@ const Contact = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.5 }}
-            className="text-5xl md:text-7xl font-medium tracking-tight text-slate-900 mb-16 font-display text-center lg:text-left leading-none"
+            className="text-4xl md:text-6xl font-medium tracking-tight text-slate-900 mb-12 font-display text-center lg:text-left leading-none"
           >
             Get in <span className="text-primary">Touch.</span>
           </motion.h2>
@@ -50,7 +50,7 @@ const Contact = () => {
             <div className="flex flex-col lg:flex-row gap-16">
               {/* Left: Contact Info */}
               <div className="flex-1">
-                <p className="text-slate-600 text-xl font-normal mb-10 leading-relaxed font-sans">
+                <p className="text-slate-600 text-lg md:text-xl font-normal mb-10 leading-relaxed font-sans">
                   Available for full-stack roles, freelance engineering work, and technical collaborations.
                 </p>
 

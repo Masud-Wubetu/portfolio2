@@ -14,10 +14,10 @@ const About = () => {
             <h3 className="text-xs font-mono text-slate-500 uppercase tracking-widest mb-3">
               About
             </h3>
-            <h2 className='text-4xl md:text-6xl font-medium tracking-tight text-slate-900 mb-6'>
+            <h2 className='text-4xl md:text-6xl font-medium tracking-tight text-slate-900 mb-5'>
               Background<span className="text-primary">.</span>
             </h2>
-            <p className='text-xl md:text-2xl text-slate-600 font-normal leading-relaxed max-w-3xl'>
+            <p className='text-lg md:text-xl text-slate-600 font-normal leading-relaxed max-w-3xl'>
               I build reliable, full-stack web applications with a focus on clean architecture, maintainable code, and responsive user interfaces.
             </p>
           </FadeIn>
