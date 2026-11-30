@@ -63,11 +63,11 @@ const Projects = () => {
                 <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full mb-12">
                     <FadeIn delay={0}>
                         <div className="text-left">
-                            <h3 className="text-xs font-mono text-slate-500 uppercase tracking-widest mb-3">Selected Works</h3>
-                            <h2 className="text-4xl md:text-6xl font-medium tracking-tight text-slate-900 mb-5">
+                            <h3 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-3">Selected Works</h3>
+                            <h2 className="text-5xl md:text-7xl font-medium tracking-tight text-slate-900 mb-5">
                                 My Digital <span className="text-primary">Works.</span>
                             </h2>
-                            <p className="text-lg md:text-xl text-slate-600 font-normal leading-relaxed max-w-3xl">
+                            <p className="text-xl md:text-2xl text-slate-600 font-normal leading-relaxed max-w-3xl">
                                 Architecting performance-first experiences that push the boundaries of the web.
                             </p>
                         </div>

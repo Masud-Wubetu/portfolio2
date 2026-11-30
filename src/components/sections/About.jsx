@@ -11,13 +11,13 @@ const About = () => {
         {/* Header Section */}
         <div className="mb-16">
           <FadeIn delay={0}>
-            <h3 className="text-xs font-mono text-slate-500 uppercase tracking-widest mb-3">
+            <h3 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-3">
               About
             </h3>
-            <h2 className='text-4xl md:text-6xl font-medium tracking-tight text-slate-900 mb-5'>
+            <h2 className='text-5xl md:text-7xl font-medium tracking-tight text-slate-900 mb-5'>
               Background<span className="text-primary">.</span>
             </h2>
-            <p className='text-lg md:text-xl text-slate-600 font-normal leading-relaxed max-w-3xl'>
+            <p className='text-xl md:text-2xl text-slate-600 font-normal leading-relaxed max-w-3xl'>
               I build reliable, full-stack web applications with a focus on clean architecture, maintainable code, and responsive user interfaces.
             </p>
           </FadeIn>
@@ -60,7 +60,7 @@ const About = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.5, delay: index * 0.12 }}
-                  className='text-lg text-slate-600 leading-relaxed'
+                  className='text-xl text-slate-600 leading-relaxed'
                 >
                   {paragraph}
                 </motion.p>

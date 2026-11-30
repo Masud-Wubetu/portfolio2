@@ -7,10 +7,10 @@ const Testimonials = () => {
     <section id="testimonials" className="relative py-28 bg-transparent">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         <div className="mb-14">
-          <h3 className="text-xs font-mono text-slate-500 uppercase tracking-widest mb-3">
+          <h3 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-3">
             Endorsements
           </h3>
-          <h2 className="text-4xl md:text-6xl font-medium tracking-tight text-slate-900">
+          <h2 className="text-5xl md:text-7xl font-medium tracking-tight text-slate-900">
             Testimonials<span className="text-primary">.</span>
           </h2>
         </div>
@@ -26,7 +26,7 @@ const Testimonials = () => {
               whileHover={{ y: -4 }}
               className="rounded-2xl bg-white/90 border border-slate-900/10 shadow-sm hover:shadow-md transition-shadow p-8 flex flex-col justify-between gap-8"
             >
-              <p className="text-base md:text-lg text-slate-700 leading-relaxed">
+              <p className="text-lg md:text-xl text-slate-700 leading-relaxed">
                 "{item.quote}"
               </p>
 

@@ -41,7 +41,7 @@ const Hero = () => {
             </FadeIn>
 
             <FadeIn delay={200}>
-              <p className="mb-10 text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl">
+              <p className="mb-10 text-xl md:text-2xl text-slate-600 leading-relaxed max-w-2xl">
                 {personalInfo.tagline}
               </p>
             </FadeIn>

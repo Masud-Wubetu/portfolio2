@@ -128,11 +128,11 @@ const Skills = () => {
                 {/* Header: Full Width */}
                 <div className="mb-16 text-left">
                     <FadeIn delay={0}>
-                        <h3 className="text-xs font-mono text-slate-500 uppercase tracking-widest mb-3">Skills</h3>
-                        <h2 className="text-4xl md:text-6xl font-medium tracking-tight text-slate-900 mb-5">
+                        <h3 className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-3">Skills</h3>
+                        <h2 className="text-5xl md:text-7xl font-medium tracking-tight text-slate-900 mb-5">
                             My <span className="text-primary">Skills.</span>
                         </h2>
-                        <p className="text-lg md:text-xl text-slate-600 font-normal leading-relaxed max-w-3xl">
+                        <p className="text-xl md:text-2xl text-slate-600 font-normal leading-relaxed max-w-3xl">
                             I have production-level experience in crafting aesthetic user experiences with modern frontend architecture, knowing when to use the right tools.
                         </p>
                     </FadeIn>
