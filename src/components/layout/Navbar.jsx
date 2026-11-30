@@ -62,8 +62,8 @@ const Navbar = () => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-[1000] w-full transition-all duration-500 ease-in-out ${isScrolled
-        ? 'py-4 bg-[#F8F7F3]/85 backdrop-blur-xl border-b border-slate-900/10 shadow-sm'
-        : 'py-8 bg-transparent'
+        ? 'py-4 bg-[#EFECE6]/85 backdrop-blur-xl border-b border-slate-900/10 shadow-sm'
+        : 'py-6 bg-transparent'
         } ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}
       style={{ transform: `translate3d(0, ${isVisible ? '0' : '-100%'}, 0)` }}
     >
@@ -90,8 +90,8 @@ const Navbar = () => {
           </div>
 
           {/* desktop navigation */}
-          <div className='hidden md:flex items-center gap-10'>
-            <div className='flex items-center gap-2 bg-white/80 p-1.5 rounded-xl border border-slate-900/10 backdrop-blur-md shadow-sm'>
+          <div className='hidden md:flex items-center'>
+            <div className='flex items-center gap-1 bg-white/80 p-1.5 rounded-full border border-slate-900/10 backdrop-blur-md shadow-xs'>
               {navLinks.map((link) => {
                 const sectionId = link.href.replace('#', '');
                 const isActive = activeSection === sectionId;
@@ -100,26 +100,19 @@ const Navbar = () => {
                   <button
                     key={link.href}
                     onClick={() => handleNavClick(link.href)}
-                    className={`px-6 py-2.5 rounded-lg text-base font-semibold tracking-wide transition-all duration-300 relative group/nav ${isActive
-                      ? 'text-slate-900'
-                      : 'text-slate-500 hover:text-slate-900'
+                    className={`px-5 py-2 rounded-full text-sm font-mono font-medium tracking-wide transition-colors duration-200 relative cursor-pointer ${isActive
+                      ? 'text-white'
+                      : 'text-slate-600 hover:text-slate-900'
                       }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="activeNav"
-                        className='absolute inset-0 bg-slate-900/5 rounded-lg border border-slate-900/10'
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.3 }}
+                        className='absolute inset-0 bg-[#0F172A] rounded-full shadow-xs'
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                       />
                     )}
                     <span className='relative z-10'>{link.name}</span>
-
-                    {/* Hover indicator */}
-                    {!isActive && (
-                      <span className='absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-primary transition-all duration-300 group-hover/nav:w-1/2 opacity-50' />
-                    )}
                   </button>
                 );
               })}
@@ -156,7 +149,7 @@ const Navbar = () => {
         className={`md:hidden absolute top-full left-0 right-0 transition-all duration-500 ease-in-out border-b border-slate-900/10 overflow-hidden ${isMenuOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
           }`}
       >
-        <div className='bg-[#F8F7F3]/95 backdrop-blur-2xl px-8 py-10 flex flex-col gap-5'>
+        <div className='bg-[#EFECE6]/95 backdrop-blur-2xl px-8 py-8 flex flex-col gap-3'>
           {navLinks.map((link) => {
             const sectionId = link.href.replace('#', '');
             const isActive = activeSection === sectionId;
@@ -165,9 +158,9 @@ const Navbar = () => {
               <button
                 key={link.href}
                 onClick={() => handleNavClick(link.href)}
-                className={`text-left px-6 py-4 rounded-2xl text-xl font-semibold transition-all duration-300 ${isActive
-                  ? 'text-slate-900 bg-slate-900/5 border-l-4 border-primary'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-transparent'
+                className={`text-left px-5 py-3.5 rounded-xl text-base font-mono font-medium transition-colors duration-200 ${isActive
+                  ? 'bg-[#0F172A] text-white'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-900/5'
                   }`}
               >
                 {link.name}
