@@ -1,69 +1,243 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 
+// Generate a smooth sine or cosine SVG path across [x0, x1]
+const buildWavePath = ({
+  x0 = 0,
+  x1 = 1440,
+  yBase = 160,
+  amplitude = 26,
+  cycles = 5,
+  phase = 0,
+  fn = 'sin',
+  steps = 90,
+}) => {
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const x = x0 + (x1 - x0) * t;
+    const angle = t * cycles * Math.PI * 2 + phase;
+    const val = fn === 'cos' ? Math.cos(angle) : Math.sin(angle);
+    const y = yBase + val * amplitude;
+    pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+  }
+  return pts.join(' ');
+};
+
+// Generate a vertical smooth sine/cosine wave along [y0, y1]
+const buildVerticalWavePath = ({
+  y0 = 0,
+  y1 = 900,
+  xBase = 1320,
+  amplitude = 22,
+  cycles = 4,
+  phase = 0,
+  fn = 'sin',
+  steps = 70,
+}) => {
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const y = y0 + (y1 - y0) * t;
+    const angle = t * cycles * Math.PI * 2 + phase;
+    const val = fn === 'cos' ? Math.cos(angle) : Math.sin(angle);
+    const x = xBase + val * amplitude;
+    pts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`);
+  }
+  return pts.join(' ');
+};
+
+const TOP_PIPE_COLORS = ['#2563EB', '#0D9488', '#D97706', '#E11D48', '#6366F1'];
+const MID_PIPE_COLORS = ['#0D9488', '#2563EB', '#8B5CF6', '#D97706'];
+const BOT_PIPE_COLORS = ['#E11D48', '#D97706', '#2563EB', '#0D9488', '#EC4899'];
+
 const EngineeringSketchBackground = () => {
+  // Top wide sine+cosine pipe (links Neural Net -> Gradient Descent)
+  const topPipePaths = TOP_PIPE_COLORS.map((color, idx) => ({
+    color,
+    d: buildWavePath({
+      x0: 210,
+      x1: 1200,
+      yBase: 142 + (idx - 2) * 9,
+      amplitude: 24,
+      cycles: 4.5,
+      phase: idx * 0.25,
+      fn: idx % 2 === 0 ? 'sin' : 'cos',
+    }),
+    duration: 4.2 + idx * 0.6,
+    delay: idx * 0.35,
+  }));
+
+  // Mid wide sine/cosine wave pipe
+  const midPipePaths = MID_PIPE_COLORS.map((color, idx) => ({
+    color,
+    d: buildWavePath({
+      x0: -20,
+      x1: 1460,
+      yBase: 455 + (idx - 1.5) * 11,
+      amplitude: 34,
+      cycles: 3.5,
+      phase: idx * 0.35,
+      fn: idx % 2 === 0 ? 'cos' : 'sin',
+    }),
+    duration: 5.2 + idx * 0.7,
+    delay: idx * 0.4,
+  }));
+
+  // Bottom wide sine+cosine pipe (links Graph -> Decision Boundary)
+  const bottomPipePaths = BOT_PIPE_COLORS.map((color, idx) => ({
+    color,
+    d: buildWavePath({
+      x0: 220,
+      x1: 1180,
+      yBase: 760 + (idx - 2) * 9,
+      amplitude: 22,
+      cycles: 5,
+      phase: idx * 0.22,
+      fn: idx % 2 === 0 ? 'sin' : 'cos',
+    }),
+    duration: 4.5 + idx * 0.55,
+    delay: idx * 0.3,
+  }));
+
+  // Right vertical wave pipe
+  const verticalPipePaths = ['#2563EB', '#0D9488', '#D97706'].map((color, idx) => ({
+    color,
+    d: buildVerticalWavePath({
+      y0: 240,
+      y1: 650,
+      xBase: 1345 + (idx - 1) * 10,
+      amplitude: 18,
+      cycles: 3,
+      phase: idx * 0.4,
+      fn: idx % 2 === 0 ? 'sin' : 'cos',
+    }),
+    duration: 4 + idx * 0.7,
+    delay: idx * 0.3,
+  }));
+
   return (
     <div
       className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none"
       aria-hidden="true"
     >
-      {/* Full-Viewport Linked Colored-Pencil Zigzag & Complexity Canvas */}
       <svg
-        className="w-full h-full opacity-[0.24] dark:opacity-[0.28]"
+        className="w-full h-full opacity-[0.25] dark:opacity-[0.3]"
         viewBox="0 0 1440 900"
         preserveAspectRatio="xMidYMid slice"
         fill="none"
       >
-        {/* 1. Continuous Cross-Canvas Zigzag Connector (Top-Left Neural Net -> Top-Right Gradient Descent) */}
-        <motion.path
-          d="M 235 160 L 310 140 L 365 178 L 430 132 L 495 175 L 560 138 L 635 168 L 710 130 L 785 166 L 860 135 L 935 168 L 1010 132 L 1085 162 L 1160 142"
-          stroke="#D97706"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray="6 4"
-          initial={{ pathLength: 0, opacity: 0.4 }}
-          animate={{ pathLength: 1, opacity: 0.9 }}
-          transition={{ duration: 2.8, ease: 'easeInOut' }}
-        />
+        {/* 1. Top Wide Sine/Cosine Pipe + Animated Flashing Pulses */}
+        {topPipePaths.map((strand, i) => (
+          <g key={`top-pipe-${i}`}>
+            <path
+              d={strand.d}
+              stroke={strand.color}
+              strokeWidth="1.2"
+              strokeOpacity="0.35"
+              strokeLinecap="round"
+            />
+            <motion.path
+              d={strand.d}
+              stroke={strand.color}
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeDasharray="36 220"
+              initial={{ strokeDashoffset: 0 }}
+              animate={{ strokeDashoffset: -256 }}
+              transition={{
+                duration: strand.duration,
+                repeat: Infinity,
+                ease: 'linear',
+                delay: strand.delay,
+              }}
+            />
+          </g>
+        ))}
 
-        {/* 2. Flowing Teal Zigzag Link (Left Margin -> Center-Right Complexity Curve) */}
-        <motion.path
-          d="M 80 430 L 130 402 L 180 448 L 235 404 L 290 446 L 345 408 L 400 444"
-          stroke="#0D9488"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 2.4, delay: 0.3, ease: 'easeInOut' }}
-        />
+        {/* 2. Mid Wide Sine/Cosine Pipe + Flashing Pulses */}
+        {midPipePaths.map((strand, i) => (
+          <g key={`mid-pipe-${i}`}>
+            <path
+              d={strand.d}
+              stroke={strand.color}
+              strokeWidth="1.1"
+              strokeOpacity="0.28"
+              strokeLinecap="round"
+            />
+            <motion.path
+              d={strand.d}
+              stroke={strand.color}
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeDasharray="44 260"
+              initial={{ strokeDashoffset: 0 }}
+              animate={{ strokeDashoffset: -304 }}
+              transition={{
+                duration: strand.duration,
+                repeat: Infinity,
+                ease: 'linear',
+                delay: strand.delay,
+              }}
+            />
+          </g>
+        ))}
 
-        {/* 3. Coral Zigzag Link (Bottom-Left Graph -> Bottom-Right Decision Boundary) */}
-        <motion.path
-          d="M 270 760 L 350 732 L 420 778 L 500 735 L 580 775 L 660 738 L 740 772 L 820 736 L 900 770 L 980 738 L 1060 766 L 1140 742"
-          stroke="#E11D48"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray="5 5"
-          initial={{ pathLength: 0, opacity: 0.4 }}
-          animate={{ pathLength: 1, opacity: 0.85 }}
-          transition={{ duration: 3, delay: 0.4, ease: 'easeInOut' }}
-        />
+        {/* 3. Bottom Wide Sine/Cosine Pipe + Flashing Pulses */}
+        {bottomPipePaths.map((strand, i) => (
+          <g key={`bot-pipe-${i}`}>
+            <path
+              d={strand.d}
+              stroke={strand.color}
+              strokeWidth="1.2"
+              strokeOpacity="0.35"
+              strokeLinecap="round"
+            />
+            <motion.path
+              d={strand.d}
+              stroke={strand.color}
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeDasharray="32 210"
+              initial={{ strokeDashoffset: 0 }}
+              animate={{ strokeDashoffset: 242 }}
+              transition={{
+                duration: strand.duration,
+                repeat: Infinity,
+                ease: 'linear',
+                delay: strand.delay,
+              }}
+            />
+          </g>
+        ))}
 
-        {/* 4. Vertical Blueprint Zigzag Spine (Top-Right -> Bottom-Right) */}
-        <motion.path
-          d="M 1345 270 L 1368 320 L 1324 375 L 1368 430 L 1326 485 L 1366 540 L 1328 595 L 1352 645"
-          stroke="#2563EB"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray="4 4"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 2.8, delay: 0.5, ease: 'easeInOut' }}
-        />
+        {/* 4. Right Vertical Sine/Cosine Pipe + Flashing Pulses */}
+        {verticalPipePaths.map((strand, i) => (
+          <g key={`vert-pipe-${i}`}>
+            <path
+              d={strand.d}
+              stroke={strand.color}
+              strokeWidth="1.2"
+              strokeOpacity="0.35"
+              strokeLinecap="round"
+            />
+            <motion.path
+              d={strand.d}
+              stroke={strand.color}
+              strokeWidth="2.3"
+              strokeLinecap="round"
+              strokeDasharray="28 160"
+              initial={{ strokeDashoffset: 0 }}
+              animate={{ strokeDashoffset: -188 }}
+              transition={{
+                duration: strand.duration,
+                repeat: Infinity,
+                ease: 'linear',
+                delay: strand.delay,
+              }}
+            />
+          </g>
+        ))}
 
         {/* TOP-LEFT: Neural Network (y = σ(Wx + b)) */}
         <g transform="translate(28, 74)">
@@ -139,7 +313,7 @@ const EngineeringSketchBackground = () => {
           />
         </g>
 
-        {/* TOP-RIGHT: Gradient Descent Zigzag Optimization */}
+        {/* TOP-RIGHT: Gradient Descent Optimization */}
         <g transform="translate(1165, 70)">
           <text x="10" y="16" className="fill-slate-700 dark:fill-slate-300 font-mono text-[11px] tracking-wider">
             GRADIENT DESCENT · θ ← θ - α∇L(θ)
@@ -155,11 +329,10 @@ const EngineeringSketchBackground = () => {
             transition={{ duration: 2 }}
           />
           <motion.path
-            d="M 48 60 L 178 98 L 72 118 L 154 134 L 106 144 L 125 148"
+            d="M 48 60 Q 115 80 178 98 T 72 118 T 154 134 T 125 148"
             stroke="#E11D48"
             strokeWidth="1.9"
             strokeLinecap="round"
-            strokeLinejoin="round"
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
             transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 2.2, ease: 'easeInOut' }}
@@ -176,7 +349,6 @@ const EngineeringSketchBackground = () => {
             COMPLEXITY · O(1) &lt; O(log n) &lt; O(n²)
           </text>
           <path d="M 24 34 L 24 155 L 210 155" stroke="#475569" strokeWidth="1.3" strokeLinecap="round" />
-          {/* O(n^2) */}
           <motion.path
             d="M 26 152 Q 80 142 115 40"
             stroke="#E11D48"
@@ -185,7 +357,6 @@ const EngineeringSketchBackground = () => {
             animate={{ pathLength: 1 }}
             transition={{ duration: 2 }}
           />
-          {/* O(n log n) */}
           <motion.path
             d="M 26 152 Q 110 120 185 52"
             stroke="#D97706"
@@ -194,7 +365,6 @@ const EngineeringSketchBackground = () => {
             animate={{ pathLength: 1 }}
             transition={{ duration: 2, delay: 0.2 }}
           />
-          {/* O(log n) */}
           <motion.path
             d="M 26 152 Q 65 112 195 104"
             stroke="#0D9488"
