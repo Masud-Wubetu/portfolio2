@@ -2,11 +2,11 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { FaTelegramPlane, FaTiktok } from 'react-icons/fa'
-import { vlogChannels, recentVlogPosts } from '../../data/vlog'
+import { vlogChannels, recentVlogPosts } from '../../data/blog'
 
-const Vlog = () => {
+const Blog = () => {
   return (
-    <section id="vlog" className="relative py-28 bg-transparent">
+    <section id="blog" className="relative py-28 bg-transparent">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Header */}
         <div className="mb-14">
@@ -14,7 +14,7 @@ const Vlog = () => {
             Content &amp; Writing
           </h3>
           <h2 className="text-5xl md:text-7xl font-medium tracking-tight text-slate-900 dark:text-white mb-5">
-            Vlog <span className="text-primary">&amp; Channels.</span>
+            Blog <span className="text-primary">&amp; Channels.</span>
           </h2>
           <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 font-normal leading-relaxed max-w-3xl">
             Where I break down AI tools, share quick software &amp; IT tips, and document my engineering journey.
@@ -124,4 +124,5 @@ const Vlog = () => {
   )
 }
 
-export default Vlog
+export default Blog
+

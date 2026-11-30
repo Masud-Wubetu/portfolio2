@@ -67,7 +67,7 @@ const About = () => {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors"
             >
-              Traveler Dev Vlog (@traveler_dev)
+              Traveler Dev Blog (@traveler_dev)
               <ArrowUpRight className="w-4 h-4" />
             </a>
           )}
