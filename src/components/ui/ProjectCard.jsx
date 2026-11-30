@@ -1,78 +1,80 @@
 import React from 'react'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, TrendingUp } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 
 const ProjectCard = ({ project }) => {
-  const { title, description, image, category, technologies, demoUrl, githubUrl } = project;
-
+    const { title, description, image, technologies, metrics, demoUrl, githubUrl } = project
   return (
-    <article className="group flex flex-col rounded-2xl bg-zinc-900/50 border border-white/10 hover:border-white/25 overflow-hidden transition-colors duration-200">
-      {/* Preview Image */}
-      <div className="relative aspect-[16/10] bg-zinc-950 overflow-hidden border-b border-white/10">
+     <div className="group relative bg-white/5 border-white/10 rounded-2xl overflow-hidden hover:border-primary/30 transition-all duration-300">
+      <div className="relative h-64 overflow-hidden">
         <img
           src={image}
           alt={title}
-          loading="lazy"
-          className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
-      </div>
 
-      {/* Card Body */}
-      <div className="flex flex-col flex-1 p-6">
-        <div className="flex items-start justify-between gap-4 mb-3">
-          <div>
-            <span className="text-[11px] font-mono uppercase tracking-widest text-primary block mb-1.5">
-              {category}
-            </span>
-            <h3 className="text-xl font-medium text-white tracking-tight">
-              {title}
-            </h3>
-          </div>
+        <div className="absolute inset-0 bg-linear-to-t from-black via-black/60 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300" />
 
-          <div className="flex items-center gap-2 shrink-0">
-            {githubUrl && (
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${title} GitHub repository`}
-                className="p-2 rounded-lg bg-zinc-950 border border-white/10 text-zinc-300 hover:text-white hover:border-white/25 transition-colors"
-              >
-                <FaGithub className="w-4 h-4" />
-              </a>
-            )}
-            {demoUrl && (
-              <a
-                href={demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${title} live demo`}
-                className="p-2 rounded-lg bg-zinc-950 border border-white/10 text-zinc-300 hover:text-white hover:border-white/25 transition-colors"
-              >
-                <ExternalLink className="w-4 h-4" />
-              </a>
-            )}
-          </div>
+        <div className="absolute bottom-4 right-4 flex items-center gap-3">
+          {demoUrl && (
+            <a
+              href={demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2.5 bg-white/10 backdrop-blur-md rounded-lg border border-white/20 hover:bg-primary/30 hover:border -primary/50 transition-all duration-300 hover:scale-110"
+              title="View Demo"
+            >
+              <ExternalLink className="w-4 h-4 text-white" />
+            </a>
+          )}
+
+          {githubUrl && (
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2.5 bg-white/10 backdrop-blur-md rounded-lg border border-white/20 hover:bg-primary/30 hover:border -primary/50 transition-all duration-300 hover:scale-110"
+              title="View Code"
+            >
+              <FaGithub className="w-4 h-4 text-white" />
+            </a>
+          )}
         </div>
 
-        <p className="text-sm text-zinc-400 leading-relaxed mb-6 flex-1">
-          {description}
-        </p>
+        <div className="absolute top-4 left-4">
+          <span className="px-3 py-1 text-xs font-medium text-white bg-black/40 backdrop-blur-sm border border-white/20 rounded-full">
+            {project.category}
+          </span>
+        </div>
+      </div>
 
-        {/* Tech Stack Pills */}
-        <div className="flex flex-wrap gap-2 pt-4 border-t border-white/10">
-          {technologies.map((tech) => (
-            <span
-              key={tech}
-              className="px-2.5 py-1 rounded-md bg-zinc-950 border border-white/10 text-xs font-mono text-zinc-300"
-            >
+      <div className="p-6 space-y-4">
+        <div>
+          <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-[#A8FF8D] transition-colors duration-300">
+            {title}
+          </h3>
+          <p className="text-white/60 ext-sm leading-relaxed line-clamp-2">
+            {description}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {technologies.map((tech, index) => (
+            <span key={index} className="px-3 p-1 text-xs font-medium text-primary bg-primary/10 border border-primary/20 rounded-lg hover:bg-primary/20 transition-colors duration-200">
               {tech}
             </span>
           ))}
         </div>
-      </div>
-    </article>
+
+        {metrics && (
+          <div className="flex items-center gap-2 pt-3 border-t border-white/10">
+            <TrendingUp className="w-4 h-4 text-green-400" />
+            <p className="text-sm font-medium text-green-400">{metrics}</p>
+          </div>
+        )}
+  </div>
+</div>
   )
 }
 
-export default ProjectCard
+export default ProjectCard 

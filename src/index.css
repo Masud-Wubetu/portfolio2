@@ -1,10 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Urbanist", "Plus Jakarta Sans", "Inter", sans-serif;
-  --font-mono: "Fira Code", monospace;
+  --font-display: "urbanist", "san-serif";
   --breakpoint-3xl: 1920px;
   --color-primary: #8DFF69;
 }
@@ -17,7 +15,7 @@
 }
 
 body {
-  -webkit-font-smoothing: antialiased;
+  -webkit-font-smoothig: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: #000000;
   color: #ffffff;
@@ -33,19 +31,19 @@ body {
   background: #0a0a0a;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #8DFF69;
+::-webkit-scrollbar-thumn {
+  background: linear-gradient(180deg, #8DFF69, #6FE047);
   border-radius: 5px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #72e64e;
+::-webkit-scrollbar-thumn:hover {
+  background: linear-gradient(180deg, #A8FF8D, #5BC92E);
 }
 
 /* Firefox scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #8DFF69 #0a0a0a;
+  scrollbar-color: #6FE047 #0a0a;
 }
 
 /* hide scrollbar for carousel */
@@ -71,7 +69,6 @@ body {
 }
 
 @keyframes pulse {
-
   0%,
   100% {
     opacity: 0.3;
@@ -88,7 +85,7 @@ body {
 }
 
 .animate-pulse {
-  animation: pulse 0.3s ease-in-out infinite;
+  animation: pulse 0.3s ease-in-out infinite; 
 }
 
 .animate-spin-slow {
