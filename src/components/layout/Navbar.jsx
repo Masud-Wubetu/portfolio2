@@ -68,7 +68,7 @@ const Navbar = () => {
       style={{ transform: `translate3d(0, ${isVisible ? '0' : '-100%'}, 0)` }}
     >
       {/* Scroll Progress Bar */}
-      <div className='absolute top-0 left-0 h-[3px] bg-primary shadow-[0_0_15px_rgba(122,19,255,0.6)] transition-all duration-150 ease-out'
+      <div className='absolute top-0 left-0 h-[3px] bg-primary transition-all duration-150 ease-out'
         style={{ width: `${scrollProgress}%` }} />
 
       <div className='max-w-[1440px] mx-auto px-8'>
@@ -136,7 +136,7 @@ const Navbar = () => {
               <div className='absolute inset-0 border border-primary/50 rounded-xl' />
               <span className='relative text-base font-medium tracking-wider text-white flex items-center gap-3'>
                 HIRE ME
-                <div className='w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_10px_rgba(122,19,255,0.8)]' />
+                <div className='w-2 h-2 rounded-full bg-primary' />
               </span>
             </button>
           </div>

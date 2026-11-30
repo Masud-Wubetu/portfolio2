@@ -13,7 +13,7 @@ const Footer = () => {
   }
 
   return (
-    <footer className="relative border-t border-white/10 text-zinc-400 bg-[#09090B] pt-24 pb-12 overflow-hidden">
+    <footer className="relative border-t border-white/10 text-zinc-400 bg-black pt-24 pb-12 overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-16 mb-20">
           {/* Brand Column */}
