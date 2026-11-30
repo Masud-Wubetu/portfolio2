@@ -196,8 +196,8 @@ const Footer = () => {
       </motion.div>
 
       {/* Giant Watermark Statement */}
-      <div className="w-full overflow-hidden select-none pointer-events-none pt-2">
-        <p className="text-center font-black italic uppercase tracking-tighter leading-[0.82] whitespace-nowrap text-[11.2vw] text-slate-900/[0.12] dark:text-white/[0.08]">
+      <div className="w-full overflow-hidden select-none pointer-events-none px-4 pt-2 pb-3">
+        <p className="text-center font-black italic uppercase tracking-tight leading-[0.95] whitespace-nowrap text-[7.2vw] text-slate-900/[0.12] dark:text-white/[0.08]">
           LET&apos;S BUILD TOGETHER!
         </p>
       </div>
