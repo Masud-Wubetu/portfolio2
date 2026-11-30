@@ -7,10 +7,10 @@ const ExperienceItem = ({ exp, index }) => {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 1, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.45, delay: index * 0.08 }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.35, delay: index * 0.05 }}
       className="relative grid grid-cols-[1fr] md:grid-cols-[110px_24px_1fr] gap-4 md:gap-6 pb-16 last:pb-0"
     >
       {/* Left: Stacked Monospace Date */}
@@ -113,13 +113,7 @@ const Experience = () => {
     <section id="experience" className="relative py-28 bg-transparent">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.5 }}
-          className="mb-16"
-        >
+        <div className="mb-16">
           <h3 className="text-sm font-mono text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-3">
             Career
           </h3>
@@ -129,7 +123,7 @@ const Experience = () => {
           <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 font-normal leading-relaxed max-w-3xl">
             Newest first. Full-stack systems, AI tool marketplaces, and regional digital products.
           </p>
-        </motion.div>
+        </div>
 
         {/* Editorial Timeline */}
         <div ref={containerRef} className="relative max-w-5xl">
