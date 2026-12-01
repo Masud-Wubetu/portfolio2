@@ -1,11 +1,28 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { FiMail, FiLinkedin, FiGithub } from 'react-icons/fi'
 import { FaTelegramPlane } from 'react-icons/fa'
+import { MousePointer2 } from 'lucide-react'
 import { personalInfo, socialLinks } from '../../utils/constants'
 import { scrollToSection } from '../../hooks/useScrollSpy'
 import profilePicture from '../../assets/image.png'
 
+const formatLocalTime = (date) =>
+  date.toLocaleTimeString('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  });
+
 const Hero = () => {
+  const [localTime, setLocalTime] = useState(() => formatLocalTime(new Date()));
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setLocalTime(formatLocalTime(new Date()));
+    }, 30000);
+    return () => clearInterval(timer);
+  }, []);
+
   const githubUrl = socialLinks.find((s) => s.name === 'GitHub')?.url;
   const linkedinUrl = socialLinks.find((s) => s.name === 'LinkedIn')?.url;
   const telegramUrl = socialLinks.find((s) => s.name === 'Telegram')?.url;
@@ -18,14 +35,47 @@ const Hero = () => {
   ].filter(Boolean);
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center overflow-hidden bg-transparent pt-24 pb-16">
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
+    <section id="home" className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-transparent pt-24">
+      {/* Subtle Corner Project Preview Cards + Cursor Callouts (Desktop xl+) */}
+      <div className="hidden xl:block pointer-events-none select-none">
+        {/* Bottom-Left Preview + Cursor Tag */}
+        <div className="absolute bottom-14 -left-8 w-56 rotate-[-8deg] opacity-90">
+          <div className="rounded-xl overflow-hidden border border-slate-900/15 dark:border-white/15 bg-white dark:bg-slate-900 shadow-lg">
+            <img src="/image/Ethpay.png" alt="" className="w-full h-32 object-cover object-top" />
+          </div>
+          <div className="absolute -top-4 -right-10 flex items-center gap-1">
+            <MousePointer2 className="w-4 h-4 text-slate-900 dark:text-white fill-white dark:fill-slate-900 -rotate-12" />
+            <span className="px-3 py-1 rounded-full bg-[#FF5A36] text-white text-xs font-mono font-medium shadow-md">
+              Software &amp; AI/ML
+            </span>
+          </div>
+        </div>
+
+        {/* Bottom-Right Preview + Cursor Tag */}
+        <div className="absolute bottom-14 -right-8 w-56 rotate-[7deg] opacity-90">
+          <div className="rounded-xl overflow-hidden border border-slate-900/15 dark:border-white/15 bg-white dark:bg-slate-900 shadow-lg">
+            <img src="/image/Paynova.png" alt="" className="w-full h-32 object-cover object-top" />
+          </div>
+          <div className="absolute -top-5 -left-12 flex items-center gap-1">
+            <span className="px-3 py-1 rounded-full bg-[#A3E635] text-slate-950 text-xs font-mono font-medium shadow-md">
+              Open to collaborate
+            </span>
+            <MousePointer2 className="w-4 h-4 text-slate-900 dark:text-white fill-white dark:fill-slate-900 scale-x-[-1]" />
+          </div>
+        </div>
+      </div>
+
+      {/* Main Framed Hero Container */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 w-full flex-1 flex items-center lg:border-x lg:border-dashed lg:border-slate-900/10 lg:dark:border-white/10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center w-full">
           {/* Left Column - Content */}
           <div className="text-left lg:col-span-7">
-            <div className="mb-6 flex items-center">
-              <span className="inline-flex items-center gap-2.5 text-sm font-mono uppercase tracking-widest text-slate-700 dark:text-slate-200 border border-slate-900/15 dark:border-white/15 bg-white/85 dark:bg-slate-900/85 px-3.5 py-1.5 rounded-full shadow-xs">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <div className="mb-6 flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white bg-[#FF5A36] px-3.5 py-1.5 rounded-full shadow-xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                Available for projects
+              </span>
+              <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-slate-700 dark:text-slate-200 border border-slate-900/15 dark:border-white/15 bg-white/85 dark:bg-slate-900/85 px-3.5 py-1.5 rounded-full shadow-xs">
                 {personalInfo.title}
               </span>
             </div>
@@ -89,6 +139,14 @@ const Hero = () => {
               />
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Bottom Location & Live Time Strip */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full">
+        <div className="flex items-center justify-between py-4 px-5 border-t border-x border-dashed border-slate-900/15 dark:border-white/15 bg-white/55 dark:bg-slate-900/55 backdrop-blur-xs text-xs font-mono text-slate-600 dark:text-slate-300">
+          <span>{personalInfo.location}</span>
+          <span className="tabular-nums">{localTime}</span>
         </div>
       </div>
     </section>
