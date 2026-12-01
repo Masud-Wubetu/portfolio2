@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { FiMail, FiLinkedin, FiGithub } from 'react-icons/fi'
 import { FaTelegramPlane } from 'react-icons/fa'
 import { MousePointer2 } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { personalInfo, socialLinks } from '../../utils/constants'
 import { scrollToSection } from '../../hooks/useScrollSpy'
 import profilePicture from '../../assets/image.png'
@@ -39,56 +40,88 @@ const Hero = () => {
       {/* Subtle Four-Corner Project Preview Cards + Cursor Callouts (Desktop xl+) */}
       <div className="hidden xl:block pointer-events-none select-none">
         {/* Top-Left Preview + Cursor Tag */}
-        <div className="absolute top-28 -left-10 w-52 rotate-[7deg] opacity-90">
+        <motion.div
+          animate={{ y: [0, -8, 0], rotate: [7, 5, 7] }}
+          transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute top-28 -left-10 w-52 opacity-90"
+        >
           <div className="rounded-xl overflow-hidden border border-slate-900/15 dark:border-white/15 bg-white dark:bg-slate-900 shadow-lg">
             <img src="/image/Dat.png" alt="" className="w-full h-28 object-cover object-top" />
           </div>
-          <div className="absolute -bottom-4 -right-8 flex items-center gap-1">
+          <motion.div
+            animate={{ x: [0, 4, 0], y: [0, -3, 0] }}
+            transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute -bottom-4 -right-8 flex items-center gap-1"
+          >
             <MousePointer2 className="w-4 h-4 text-slate-900 dark:text-white fill-white dark:fill-slate-900 -rotate-12" />
             <span className="px-3 py-1 rounded-full bg-[#2563EB] text-white text-xs font-mono font-medium shadow-md">
               Full-Stack Systems
             </span>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Top-Right Preview + Cursor Tag */}
-        <div className="absolute top-28 -right-10 w-52 rotate-[-7deg] opacity-90">
+        <motion.div
+          animate={{ y: [0, 8, 0], rotate: [-7, -5, -7] }}
+          transition={{ duration: 5.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+          className="absolute top-28 -right-10 w-52 opacity-90"
+        >
           <div className="rounded-xl overflow-hidden border border-slate-900/15 dark:border-white/15 bg-white dark:bg-slate-900 shadow-lg">
             <img src="/image/Melodify.png" alt="" className="w-full h-28 object-cover object-top" />
           </div>
-          <div className="absolute -bottom-4 -left-10 flex items-center gap-1">
+          <motion.div
+            animate={{ x: [0, -4, 0], y: [0, -3, 0] }}
+            transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut', delay: 0.2 }}
+            className="absolute -bottom-4 -left-10 flex items-center gap-1"
+          >
             <span className="px-3 py-1 rounded-full bg-[#0D9488] text-white text-xs font-mono font-medium shadow-md">
               Product Builder
             </span>
             <MousePointer2 className="w-4 h-4 text-slate-900 dark:text-white fill-white dark:fill-slate-900 scale-x-[-1]" />
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Bottom-Left Preview + Cursor Tag */}
-        <div className="absolute bottom-14 -left-8 w-56 rotate-[-8deg] opacity-90">
+        <motion.div
+          animate={{ y: [0, 8, 0], rotate: [-8, -6, -8] }}
+          transition={{ duration: 5.6, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
+          className="absolute bottom-14 -left-8 w-56 opacity-90"
+        >
           <div className="rounded-xl overflow-hidden border border-slate-900/15 dark:border-white/15 bg-white dark:bg-slate-900 shadow-lg">
             <img src="/image/Ethpay.png" alt="" className="w-full h-32 object-cover object-top" />
           </div>
-          <div className="absolute -top-4 -right-10 flex items-center gap-1">
+          <motion.div
+            animate={{ x: [0, 5, 0], y: [0, 3, 0] }}
+            transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
+            className="absolute -top-4 -right-10 flex items-center gap-1"
+          >
             <MousePointer2 className="w-4 h-4 text-slate-900 dark:text-white fill-white dark:fill-slate-900 -rotate-12" />
             <span className="px-3 py-1 rounded-full bg-[#FF5A36] text-white text-xs font-mono font-medium shadow-md">
               Software &amp; AI/ML
             </span>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Bottom-Right Preview + Cursor Tag */}
-        <div className="absolute bottom-14 -right-8 w-56 rotate-[7deg] opacity-90">
+        <motion.div
+          animate={{ y: [0, -8, 0], rotate: [7, 5, 7] }}
+          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+          className="absolute bottom-14 -right-8 w-56 opacity-90"
+        >
           <div className="rounded-xl overflow-hidden border border-slate-900/15 dark:border-white/15 bg-white dark:bg-slate-900 shadow-lg">
             <img src="/image/Paynova.png" alt="" className="w-full h-32 object-cover object-top" />
           </div>
-          <div className="absolute -top-5 -left-12 flex items-center gap-1">
+          <motion.div
+            animate={{ x: [0, -5, 0], y: [0, 3, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+            className="absolute -top-5 -left-12 flex items-center gap-1"
+          >
             <span className="px-3 py-1 rounded-full bg-[#A3E635] text-slate-950 text-xs font-mono font-medium shadow-md">
               Open to collaborate
             </span>
             <MousePointer2 className="w-4 h-4 text-slate-900 dark:text-white fill-white dark:fill-slate-900 scale-x-[-1]" />
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
 
       {/* Main Framed Hero Container */}
@@ -98,7 +131,10 @@ const Hero = () => {
           <div className="text-left lg:col-span-7">
             <div className="mb-6 flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-3.5 py-1.5 rounded-full shadow-xs">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                </span>
                 Available for projects
               </span>
               <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-slate-700 dark:text-slate-200 border border-slate-900/15 dark:border-white/15 bg-white/85 dark:bg-slate-900/85 px-3.5 py-1.5 rounded-full shadow-xs">
