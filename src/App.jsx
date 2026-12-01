@@ -10,11 +10,13 @@ import Blog from './components/sections/Blog'
 import Contact from './components/sections/Contact'
 import Footer from './components/layout/Footer'
 import EngineeringSketchBackground from './components/backgrounds/EngineeringSketchBackground'
+import ScrollMarginDecor from './components/backgrounds/ScrollMarginDecor'
 
 const App = () => {
   return (
     <div className='min-h-screen relative text-slate-900 dark:text-slate-100'>
       <EngineeringSketchBackground />
+      <ScrollMarginDecor />
       <Navbar />
 
       <main className="relative z-10">

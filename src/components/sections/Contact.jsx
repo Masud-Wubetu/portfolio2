@@ -27,9 +27,9 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-32 px-6 relative bg-transparent">
-      <div className="container mx-auto">
-        <div className="max-w-6xl mx-auto">
+    <section id="contact" className="py-28 relative bg-transparent">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div>
           <motion.h2
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
