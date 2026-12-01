@@ -36,8 +36,34 @@ const Hero = () => {
 
   return (
     <section id="home" className="relative min-h-screen flex flex-col justify-between overflow-hidden bg-transparent pt-24">
-      {/* Subtle Corner Project Preview Cards + Cursor Callouts (Desktop xl+) */}
+      {/* Subtle Four-Corner Project Preview Cards + Cursor Callouts (Desktop xl+) */}
       <div className="hidden xl:block pointer-events-none select-none">
+        {/* Top-Left Preview + Cursor Tag */}
+        <div className="absolute top-28 -left-10 w-52 rotate-[7deg] opacity-90">
+          <div className="rounded-xl overflow-hidden border border-slate-900/15 dark:border-white/15 bg-white dark:bg-slate-900 shadow-lg">
+            <img src="/image/Dat.png" alt="" className="w-full h-28 object-cover object-top" />
+          </div>
+          <div className="absolute -bottom-4 -right-8 flex items-center gap-1">
+            <MousePointer2 className="w-4 h-4 text-slate-900 dark:text-white fill-white dark:fill-slate-900 -rotate-12" />
+            <span className="px-3 py-1 rounded-full bg-[#2563EB] text-white text-xs font-mono font-medium shadow-md">
+              Full-Stack Systems
+            </span>
+          </div>
+        </div>
+
+        {/* Top-Right Preview + Cursor Tag */}
+        <div className="absolute top-28 -right-10 w-52 rotate-[-7deg] opacity-90">
+          <div className="rounded-xl overflow-hidden border border-slate-900/15 dark:border-white/15 bg-white dark:bg-slate-900 shadow-lg">
+            <img src="/image/Melodify.png" alt="" className="w-full h-28 object-cover object-top" />
+          </div>
+          <div className="absolute -bottom-4 -left-10 flex items-center gap-1">
+            <span className="px-3 py-1 rounded-full bg-[#0D9488] text-white text-xs font-mono font-medium shadow-md">
+              Product Builder
+            </span>
+            <MousePointer2 className="w-4 h-4 text-slate-900 dark:text-white fill-white dark:fill-slate-900 scale-x-[-1]" />
+          </div>
+        </div>
+
         {/* Bottom-Left Preview + Cursor Tag */}
         <div className="absolute bottom-14 -left-8 w-56 rotate-[-8deg] opacity-90">
           <div className="rounded-xl overflow-hidden border border-slate-900/15 dark:border-white/15 bg-white dark:bg-slate-900 shadow-lg">
@@ -71,8 +97,8 @@ const Hero = () => {
           {/* Left Column - Content */}
           <div className="text-left lg:col-span-7">
             <div className="mb-6 flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white bg-[#FF5A36] px-3.5 py-1.5 rounded-full shadow-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-white" />
+              <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-3.5 py-1.5 rounded-full shadow-xs">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 Available for projects
               </span>
               <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-slate-700 dark:text-slate-200 border border-slate-900/15 dark:border-white/15 bg-white/85 dark:bg-slate-900/85 px-3.5 py-1.5 rounded-full shadow-xs">
