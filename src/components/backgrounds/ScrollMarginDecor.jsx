@@ -29,28 +29,28 @@ const ScrollMarginDecor = () => {
 
   return (
     <div
-      className="hidden 2xl:block fixed inset-0 z-[1] pointer-events-none overflow-hidden select-none"
+      className="hidden lg:block fixed inset-0 z-20 pointer-events-none overflow-hidden select-none"
       aria-hidden="true"
     >
       {/* Left Margin Rail */}
       <motion.div
         style={{ y: leftY, x: leftX }}
-        className="absolute left-6 top-0 bottom-0 w-28"
+        className="absolute left-3 xl:left-5 top-0 bottom-0 w-28"
       >
-        <div className="absolute left-4 top-20 bottom-20 w-[1px] border-l border-dashed border-slate-900/15 dark:border-white/15" />
+        <div className="absolute left-3 top-20 bottom-20 w-[1px] border-l border-dashed border-slate-900/20 dark:border-white/20" />
 
         {leftMarkers.map((item) => (
           <div
             key={item.label}
             style={{ top: item.top }}
-            className="absolute left-0 flex items-center gap-2.5"
+            className="absolute left-0 flex items-center gap-2"
           >
             <motion.span
               style={{
                 rotate: item.shape === 'diamond' ? rotateSlow : 0,
                 borderColor: item.color,
               }}
-              className={`w-3 h-3 border-2 bg-[#EFECE6] dark:bg-[#0B0F17] shrink-0 ${
+              className={`w-3.5 h-3.5 border-2 bg-[#EFECE6] dark:bg-[#0B0F17] shrink-0 shadow-2xs ${
                 item.shape === 'circle'
                   ? 'rounded-full'
                   : item.shape === 'diamond'
@@ -58,7 +58,7 @@ const ScrollMarginDecor = () => {
                   : 'rounded-[2px]'
               }`}
             />
-            <span className="text-[10px] font-mono tracking-widest text-slate-500/75 dark:text-slate-400/70 whitespace-nowrap">
+            <span className="text-[10px] font-mono font-medium tracking-widest text-slate-600/85 dark:text-slate-300/85 whitespace-nowrap">
               {item.label}
             </span>
           </div>
@@ -68,22 +68,22 @@ const ScrollMarginDecor = () => {
       {/* Right Margin Rail */}
       <motion.div
         style={{ y: rightY, x: rightX }}
-        className="absolute right-6 top-0 bottom-0 w-28"
+        className="absolute right-3 xl:right-5 top-0 bottom-0 w-28"
       >
-        <div className="absolute right-4 top-20 bottom-20 w-[1px] border-r border-dashed border-slate-900/15 dark:border-white/15" />
+        <div className="absolute right-3 top-20 bottom-20 w-[1px] border-r border-dashed border-slate-900/20 dark:border-white/20" />
 
         {rightMarkers.map((item) => (
           <div
             key={item.label}
             style={{ top: item.top }}
-            className="absolute right-0 flex items-center justify-end gap-2.5"
+            className="absolute right-0 flex items-center justify-end gap-2"
           >
-            <span className="text-[10px] font-mono tracking-widest text-slate-500/75 dark:text-slate-400/70 whitespace-nowrap">
+            <span className="text-[10px] font-mono font-medium tracking-widest text-slate-600/85 dark:text-slate-300/85 whitespace-nowrap">
               {item.label}
             </span>
             <motion.span
               style={{ color: item.color, rotate: rotateSlow }}
-              className="w-5 h-5 rounded-md border border-slate-900/15 dark:border-white/15 bg-white/80 dark:bg-slate-900/80 flex items-center justify-center text-[11px] font-mono font-semibold shrink-0"
+              className="w-5 h-5 rounded-md border border-slate-900/20 dark:border-white/20 bg-white/90 dark:bg-slate-900/90 flex items-center justify-center text-[11px] font-mono font-semibold shrink-0 shadow-2xs"
             >
               {item.symbol}
             </motion.span>
@@ -95,3 +95,4 @@ const ScrollMarginDecor = () => {
 }
 
 export default ScrollMarginDecor
+
